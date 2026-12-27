@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SETU / Relational Internet</title>
+<style>
+:root {
+  --paper:#f7f7f2;--sheet:#fffefa;--ink:#162c2c;--muted:#556967;--line:#d7dfd9;
+  --teal:#006c61;--tint:#e3f3ec;--rust:#944626;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button,.btn{cursor:pointer;background:none;border:none;color:inherit;padding:0}
+button:disabled,fieldset[disabled] input,fieldset[disabled] textarea{opacity:.62;cursor:wait}
+:focus-visible{outline:3px solid #50a79d;outline-offset:3px}
+h1,h2,h3,p,fieldset{margin:0}h1,h2,h3{line-height:1.12;font-weight:500}
+h1,h2{font-family:var(--serif);letter-spacing:-.038em}
+h1{font-size:clamp(38px,4.4vw,59px)}
+h1 em{font-weight:400;color:var(--teal)}
+h2{font-size:31px}
+h3{font-size:16px;font-weight:600}
+small{font-size:13px;color:var(--muted)}
+code,.mono,.meter{font:13px/1.5 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:0}
+svg.ico{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+.frame{max-width:1152px;margin:0 auto;padding-inline:36px}
+.row,.btn,.link,.device,.pair{display:flex;gap:10px;align-items:center}
+.between{justify-content:space-between}
+.top{background:var(--sheet);border-bottom:1px solid var(--line)}
+.top .frame{min-height:76px;gap:32px}
+.wordmark{gap:12px;text-decoration:none;color:inherit}
+.wordmark strong{font-weight:740;letter-spacing:.09em;font-size:18px}
+.wordmark span{font-size:15px;font-weight:520;letter-spacing:-.025em}
+.wordmark i{font:22px var(--serif);color:#859490}
+.device{color:var(--muted);gap:7px;font-size:13px}
+.tabs{align-self:stretch;gap:24px;margin-right:auto;margin-left:16px}
+.tabs button{align-self:stretch;display:flex;align-items:center;justify-content:center;gap:9px;position:relative;white-space:nowrap;font-size:14px;font-weight:560;color:var(--muted)}
+.tabs button:hover,.tabs button[aria-selected=true]{color:var(--teal)}
+.tabs button[aria-selected=true]:after{content:"";position:absolute;height:3px;background:var(--teal);bottom:-1px;left:0;right:0;border-radius:2px 2px 0 0}
+.intro{margin:36px 0 25px;gap:22px}
+.intro p{margin:11px 0 0;color:var(--muted);max-width:620px;font-size:16px;line-height:1.5}
+.emblem{width:225px;max-width:25%;color:var(--teal);flex:none}
+.box{background:var(--sheet);border:1px solid #cbd6cf;border-radius:16px;box-shadow:0 2px 3px #19352d04,0 8px 24px #15372904}
+fieldset{min-width:0;padding:0;border:none}
+.split{display:grid;grid-template-columns:1fr 1fr}
+.pad{padding:24px 26px;min-width:0}
+.split .pad+.pad{border-left:1px solid var(--line)}
+.mark{display:inline-flex;justify-content:center;align-items:center;color:var(--teal);background:var(--tint);width:33px;height:33px;border-radius:9px;flex:none}
+.soft{color:#53645e;background:#ebeee8}
+.field{font-weight:600;font-size:16px;letter-spacing:-.018em;gap:10px}
+.meter{color:var(--muted);font-size:12px;white-space:nowrap}
+textarea{width:100%;resize:vertical;display:block;background:transparent;line-height:1.6;font-size:16px;min-height:166px;height:260px;padding:0 6px 0 0;border:0;margin-top:17px;border-radius:3px;scrollbar-color:#abbdb2 transparent;scrollbar-width:thin}
+textarea:focus-visible{outline:2px solid #6fa59a;outline-offset:5px}
+#before{color:#415755}
+.compare{border-top:1px solid var(--line);background:#f3f6f0;min-height:49px;padding:9px 26px;font-size:13px;flex-wrap:wrap;gap:10px 16px}
+#difference{flex:1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+#difference span{color:var(--muted)}
+#difference del,#difference ins{padding:1px 7px;overflow-wrap:anywhere;font-family:var(--mono);font-size:13px;border-radius:4px}
+#difference del{color:var(--rust);background:#f5e5db}
+#difference ins{text-decoration:none;color:#005e4f;background:#d5eee3}
+.link{color:var(--teal);font-size:13px;gap:6px;font-weight:560}
+.link:hover{text-decoration:underline}
+.link svg.ico{width:15px;height:15px}
+.actions{padding:19px 26px;border-top:1px solid var(--line);gap:16px}
+.actions small{max-width:510px;line-height:1.55}
+.btn{display:inline-flex;justify-content:center;border-radius:9px;padding:10px 16px;border:1px solid #c5d3cf;text-decoration:none;font-size:14px;font-weight:560;white-space:nowrap;min-height:43px;color:var(--teal);background:var(--sheet);gap:8px}
+.btn:hover:not(:disabled){background:#edf5f0}
+.primary{background:var(--teal);border-color:var(--teal);color:#fff;font-size:15px;padding:12px 20px;min-width:188px}
+.primary:hover:not(:disabled){background:#00564d}
+.status{font-size:14px;color:var(--teal);overflow-wrap:anywhere}
+.status:not(:empty){padding:12px 0}
+.bad,.meter.bad{color:#9b381d}
+#phases{display:block;background:white;border:1px solid #bccbc2;border-radius:8px;padding:12px 14px;width:100%;margin-top:12px;font:21px var(--mono);letter-spacing:.14em}
+.phase p{color:var(--muted);font-size:14px;margin:8px 0 0}
+.phase hr{border:none;border-top:1px solid var(--line);margin:24px 0}
+#tolerance{margin:15px 0 0;width:100%;accent-color:var(--teal)}
+#tolValue{font:18px var(--mono);color:var(--teal);background:var(--tint);padding:3px 9px;border-radius:5px}
+#dials{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin:19px 0;color:var(--teal)}
+#dials span{text-align:center;font:13px var(--mono)}
+#dials svg{display:block;width:100%;margin-bottom:5px}
+section.out,section.history{margin-top:35px;scroll-margin-top:22px}
+.sectionHead{margin-bottom:14px;gap:14px;flex-wrap:wrap}
+.entry{border-top:1px solid var(--line);padding:14px 1px;display:grid;grid-template-columns:1.2fr 1fr .85fr .8fr auto;align-items:center;width:100%;text-align:left;gap:12px;font-size:14px}
+.entry .mono,.entry time,.entry .who{font-size:13px;color:var(--muted)}
+.entry:hover,.entry[aria-current=true]{color:var(--teal);background:#eef3ec}
+.entry .name{font-weight:560;gap:9px}
+.entry .ico{color:var(--teal)}
+.empty{border-block:1px solid var(--line);padding:18px 0;color:var(--muted);font-size:14px}
+#historyList{border-bottom:1px solid var(--line)}
+.receiptHead{background:#e9f4ed;border-radius:15px 15px 0 0;padding:17px 25px;gap:13px;flex-wrap:wrap}
+.receiptHead h3{color:#125547}
+#outcome{font-weight:600;font-size:15px}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:right;padding:10px 6px;font-variant-numeric:tabular-nums;font-size:14px}
+th{font-size:12px;font-weight:500;color:var(--muted)}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+td{border-top:1px solid var(--line)}
+td:last-child{font-weight:600;color:var(--teal)}
+pre{white-space:pre-wrap;font:15px/1.55 var(--sans);max-height:240px;overflow:auto;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:9px;padding:12px;background:#f7f8f4;margin:14px 0}
+pre.mono{font:16px/1.6 var(--mono)}
+details{border-top:1px solid var(--line);padding:0 25px}
+details[open]{padding-bottom:18px}
+summary{cursor:pointer;color:var(--teal);font-size:14px;padding:15px 0;font-weight:560}
+.log{display:grid;grid-template-columns:minmax(100px,20%) minmax(0,1fr);align-items:baseline;gap:12px;border-top:1px solid var(--line);padding:8px 0}
+.log code{overflow-wrap:anywhere}
+.log span{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.controls{flex-wrap:wrap;gap:9px}
+#replayStatus{padding:0}
+footer{margin:34px 0 45px;color:var(--muted);font-size:13px;display:flex;align-items:flex-start;gap:10px}
+footer .ico{margin-top:1px}
+@media(max-width:920px){
+  .top .frame{gap:18px}.frame{padding-inline:24px}.tabs{margin-left:auto;margin-right:0;gap:18px}
+  .wordmark{gap:8px}.device{font-size:12px}.top .device span{display:none}
+  .intro{margin-top:29px}.pad{padding:20px}.compare,.actions{padding-inline:20px}
+  .field{font-size:15px}.meter{font-size:11px}.mark{width:29px;height:29px}
+  .entry{grid-template-columns:1.1fr 1fr .9fr auto}.entry .mono{display:none}
+}
+@media(max-width:740px){
+  .top .device{order:1}.tabs{order:2}.top .frame{padding-top:14px;gap:10px;flex-wrap:wrap}.tabs{width:100%;height:48px;gap:0}.tabs button{flex:1}
+  .emblem{display:none}.intro{margin:25px 0 19px}.intro p{font-size:15px;margin-top:8px}
+  .split{grid-template-columns:1fr}.split .pad+.pad{border-left:0;border-top:1px solid var(--line)}
+  .frame{padding-inline:16px}.pad{padding:17px}.compare,.actions,.receiptHead,details{padding-inline:17px}
+  .actions{flex-direction:column;align-items:stretch;padding-block:15px;gap:12px}
+  .actions small{font-size:12px}.actions .btn{width:100%}.primary{min-height:47px}
+  textarea{font-size:16px;height:177px;min-height:120px;margin-top:13px}
+  .entry{grid-template-columns:1fr auto auto;gap:8px}.entry .who{display:none}
+  .entry time{font-size:12px}.top .device span{display:inline}
+  .wordmark strong{font-size:16px}.wordmark span{font-size:14px}
+  h2{font-size:27px}td{font-size:13px}.compare{align-items:start}#difference{flex-basis:100%}
+  .controls .btn{flex:1;padding-inline:9px;font-size:13px}.log{grid-template-columns:1fr;gap:3px}
+  .log code{font-size:12px}.receiptHead{gap:6px}
+  section.out,section.history{margin-top:25px}
+}
+@media(max-width:420px){.top .device{display:none}.field,.entry .name{line-height:1.3}.mark{width:24px;height:24px}.field{gap:6px;font-size:14px}.frame{padding-inline:12px}.entry{font-size:13px}.meter{font-size:11px}.pad{padding:15px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="display:block" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-device" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8m-4-3v3"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 3h10l5 5v13H5zM14 3v6h6M9 13h7m-7 4h5"/></symbol>
+  <symbol id="i-phase" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="m13.4 10.6 5-5M12 2v2m0 16v2M2 12h2m16 0h2"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 5H4v15h15v-8M9 15l1-4L19 2l3 3-9 9zM17 4l3 3"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a1 1 0 011-1h6l2 3h8a1 1 0 011 1v10H3zM3 11h18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
+</svg>
+<header class="top">
+  <div class="frame row between">
+    <div class="wordmark row">
+      <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <rect width="36" height="36" rx="10" fill="#006c61"/>
+        <path d="M7 24V13l4.5 7 6.5-7 6.5 7 4.5-7v11M7 25c6-17 16-17 22 0" stroke="#d6fff2" stroke-width="1.8" stroke-linejoin="round"/>
+        <circle cx="7" cy="12" r="2.1" fill="white"/><circle cx="29" cy="12" r="2.1" fill="white"/>
+      </svg>
+      <strong>SETU</strong><i>/</i><span>Relational Internet</span>
+    </div>
+    <div class="tabs row" role="tablist" aria-label="Transmission type">
+      <button id="noteTab" role="tab" aria-selected="true" aria-controls="note"><svg class="ico" aria-hidden="true"><use href="#i-note"/></svg>Shared note</button>
+      <button id="phaseTab" role="tab" aria-selected="false" aria-controls="phase" tabindex="-1"><svg class="ico" aria-hidden="true"><use href="#i-phase"/></svg>Phase lab</button>
+    </div>
+    <div class="device" title="Two endpoints simulated on this computer"><svg class="ico" aria-hidden="true"><use href="#i-device"/></svg><span>Local prototype</span></div>
+  </div>
+</header>
+<main class="frame">
+  <div class="intro row between">
+    <div>
+      <h1 id="headline">Share a <em>revision</em></h1>
+      <p id="description">Edit either note. See how much SETU sends when the receiver already has an earlier copy.</p>
+    </div>
+    <svg class="emblem" viewBox="0 0 245 78" fill="none" aria-hidden="true">
+      <g stroke="currentColor" stroke-width="1.3">
+        <path d="M11 39C64-38 104 112 156 39S221 44 234 39" opacity=".35"/>
+        <path d="M11 39C74 119 110-39 169 39S221 42 234 39" opacity=".45"/>
+        <path d="M11 39C70-13 102 95 170 39S213 40 234 39" opacity=".85"/>
+        <path d="M11 39C44 67 65 51 92 39S150 7 180 39S222 42 234 39"/>
+        <path d="M11 39H234" stroke-dasharray="2 5" opacity=".6"/>
+      </g>
+      <g fill="#006c61"><circle cx="11" cy="39" r="5"/><circle cx="234" cy="39" r="5"/><circle cx="92" cy="39" r="3"/></g>
+      <g stroke="currentColor" opacity=".5"><circle cx="11" cy="39" r="9"/><circle cx="234" cy="39" r="9"/></g>
+    </svg>
+  </div>
+  <form id="transmit" novalidate>
+    <fieldset id="editor">
+      <div class="box">
+        <div role="tabpanel" aria-labelledby="noteTab" id="note">
+          <div class="split">
+            <div class="pad">
+              <div class="row between"><label class="field row" for="after"><span class="mark"><svg class="ico" aria-hidden="true"><use href="#i-edit"/></svg></span>Sender’s revised note</label>
+                <output class="meter" id="sentSize" for="after"></output></div>
+              <textarea autocomplete="off" dir="auto" id="after" aria-describedby="sentSize"></textarea>
+            </div>
+            <div class="pad">
+              <div class="row between"><label class="field row" for="before"><span class="mark soft"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg></span>Receiver’s stored note</label>
+                <output class="meter" id="storedSize" for="before"></output></div>
+              <textarea autocomplete="off" dir="auto" id="before" aria-describedby="storedSize" placeholder="Leave blank to start without a stored copy."></textarea>
+            </div>
+          </div>
+          <div class="row between compare">
+            <div id="difference" aria-label="Changed text preview"></div>
+            <button class="link" type="button" id="restore"><svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg>Restore sample</button>
+          </div>
+        </div>
+        <div role="tabpanel" aria-labelledby="phaseTab" class="phase" id="phase" hidden>
+          <div class="split">
+            <div class="pad">
+              <div class="row between">
+                <label class="field" for="phases">Sender’s phase sequence</label>
+                <output for="phases" class="meter" id="length"></output>
+              </div>
+              <input id="phases" value="17062435" inputmode="numeric" autocapitalize="off" autocomplete="off" spellcheck="false" aria-describedby="phaseHint">
+              <p id="phaseHint">Use an even number of digits from 0 to 7, between 2 and 128. Each step is one eighth of a turn.</p>
+              <div id="dials" aria-hidden="true"></div>
+              <small id="dialHint"></small>
+            </div>
+            <div class="pad">
+              <div class="row between">
+                <label class="field" for="tolerance">Tolerance</label>
+                <output id="tolValue" for="tolerance"></output>
+              </div>
+              <input id="tolerance" type="range" min="0" max="100" step="1" value="0" aria-describedby="toleranceHint">
+              <div class="row between meter"><span>0.00</span><span>1.00</span></div>
+              <p id="toleranceHint">Largest allowed absolute error in a simulated cosine reading.</p>
+              <p id="bitPlan" class="mono" style="color:var(--teal)"></p>
+              <hr>
+              <h3>Four receivers</h3>
+              <p id="receiversHint">Four simulated receivers have readings at 0°, 45°, 90° and 135°. Each uses its own axis for both phases of every pair.</p>
+            </div>
+          </div>
+        </div>
+        <div class="actions row between">
+          <small>Runs on one computer. Local history stores both notes in plain text. Use sample data only. Exports include plaintext.</small>
+          <button class="btn primary" id="send" type="submit"><span id="sendLabel">Send using SETU</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+    </fieldset>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </form>
+  <section class="out" id="result" aria-labelledby="summary" hidden>
+    <div class="sectionHead row between">
+      <h2 tabindex="-1" id="summary">Delivery</h2>
+      <small id="receiptDate"></small>
+    </div>
+    <div class="box">
+      <div class="receiptHead row between">
+        <h3 id="outcome"></h3>
+        <span id="saving" class="mono"></span>
+      </div>
+      <div class="split">
+        <div class="pad">
+          <h3 id="recovered"></h3>
+          <pre id="decoded" dir="auto"></pre>
+          <small id="codec"></small>
+          <button class="link" style="margin-top:14px" type="button" id="reuse">Start next revision from this note</button>
+        </div>
+        <div class="pad">
+          <h3>Transmission size</h3>
+          <table>
+            <thead><tr><th scope="col">What was sent</th><th scope="col">Raw baseline</th><th scope="col">RTA</th></tr></thead>
+            <tbody>
+              <tr><td>Body · bits</td><td id="baseline_bits"></td><td id="bits"></td></tr>
+              <tr><td>Packet · bytes</td><td id="baseline_packet_bytes"></td><td id="packet_bytes"></td></tr>
+              <tr><td>SETU send · bytes</td><td id="baseline_submission_bytes"></td><td id="submission_bytes"></td></tr>
+            </tbody>
+          </table>
+          <small id="comparisonHint"></small>
+        </div>
+      </div>
+      <details id="details">
+        <summary id="detailsTitle">Inspect receipts and IEL log</summary>
+        <div id="log"></div>
+        <small>Replay checks the consistency of this recorded run. It cannot confirm an external delivery.</small>
+      </details>
+      <div class="row between actions">
+        <div class="row controls">
+          <button class="btn" id="replay" type="button"><svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg><span id="replayLabel">Replay log</span></button>
+          <a class="btn" id="portable" download>Offline note file</a>
+          <a class="btn" id="download" download><svg class="ico" aria-hidden="true"><use href="#i-save"/></svg>JSON proof</a>
+        </div>
+        <p class="status" id="replayStatus" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+  <section class="history" aria-labelledby="recent">
+    <div class="sectionHead row between">
+      <h2 id="recent">Recent sessions</h2>
+      <button type="button" class="link" id="refresh"><svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg>Refresh</button>
+    </div>
+    <div id="historyList"></div>
+    <p id="historyStatus" class="status" role="status"></p>
+  </section>
+  <footer><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+    <span>RTA uses what each receiver already knows. SETU handles the local exchange and IEL records the steps. Phase measurements are calculated on this computer. Offline note files use plain data and a checksum. Keep private material out of all exports.</span>
+  </footer>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const sample = 'Field note 14 · Yamuna floodplain\n\nMeet at the east gate at 08:30 on Saturday. Bring the field map and the hand lens.\n\nWe’ll walk the same transect and record water depth at each marker before the first ferry passes.\n\nकृपया पुराना नक्शा साथ लाएँ।';
+let mode='note', busy=false, current=null, loadingHistory=false;
+const encoder=new TextEncoder();
+const nfmt=new Intl.NumberFormat('en-US');
+const dfmt=new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+const prettyDate=iso=>dfmt.format(new Date(iso));
+const modes={note:'Shared note',phase:'Phase lab'};
+const count=n=>nfmt.format(n);
+const recCount=n=>count(n)+' receiver'+(n===1?'':'s');
+const ns='http://www.w3.org/2000/svg';
+const add=(el,tag,text,cls)=>{
+  const item=document.createElement(tag);
+  if(text!==null)item.textContent=text;
+  if(cls)item.className=cls;
+  el.append(item); return item;
+};
+function icon(parent,name){
+  const s=document.createElementNS(ns,'svg'),u=document.createElementNS(ns,'use');
+  s.setAttribute('class','ico');s.setAttribute('aria-hidden','true');
+  u.setAttribute('href','#i-'+name);s.append(u);parent.append(s);
+}
+function tell(el,msg='',bad=false){
+  el.textContent=msg;el.classList.toggle('bad',bad);
+}
+function changes(){
+  const dif=$('difference'),a=Array.from($('before').value),b=Array.from($('after').value);
+  dif.replaceChildren();
+  let i=0,j=0,m=Math.min(a.length,b.length);
+  while(i<m&&a[i]===b[i])i++;
+  while(j<m-i&&a[a.length-j-1]===b[b.length-j-1])j++;
+  if(i===a.length&&i===b.length){add(dif,'span','Both notes are identical.');return}
+  const clip=arr=>arr.slice(0,23).join('').replaceAll('\n','↵').replace(/^\s+|\s+$/g,s=>'·'.repeat(s.length))+(arr.length>23?'…':'');
+  const oldText=clip(a.slice(i,a.length-j)),newText=clip(b.slice(i,b.length-j));
+  add(dif,'span','Edit preview');
+  if(oldText)add(dif,'del',oldText);
+  if(oldText&&newText)icon(dif,'arrow');
+  if(newText)add(dif,'ins',newText);
+}
+function dialPreview(){
+  const s=$('phases').value, valid=/^[0-7]+$/.test(s);
+  $('length').textContent=count(s.length)+' digits';
+  $('length').classList.toggle('bad',!valid || s.length%2!==0 || s.length>128);
+  $('dials').replaceChildren();
+  $('dialHint').textContent=valid && s.length>8?'First eight input phases':'';
+  if(valid)for(const digit of s.slice(0,8)){
+    const item=add($('dials'),'span',null),angle=Number(digit)*Math.PI/4;
+    const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 48 48');
+    function draw(tag,attrs){
+      const el=document.createElementNS(ns,tag);
+      for(const key in attrs)el.setAttribute(key,attrs[key]);svg.append(el);
+    }
+    const x=24+19*Math.cos(angle),y=24-19*Math.sin(angle);
+    draw('circle',{cx:24,cy:24,r:19,fill:'#f4faf6',stroke:'#95b9b2'});
+    draw('path',{d:'M5 24H43 M24 5V43',stroke:'#bed6cf'});
+    draw('line',{x1:24,y1:24,x2:x,y2:y,stroke:'currentColor','stroke-width':2});
+    draw('circle',{cx:x,cy:y,r:3,fill:'currentColor'});
+    item.append(svg,document.createTextNode(digit));
+  }
+}
+function update(){
+  if(mode==='note'){
+    for(const [id,output] of [['before','storedSize'],['after','sentSize']]){
+      const bytes=encoder.encode($(id).value).length;
+      $(output).textContent=count(bytes)+' B';$(output).classList.toggle('bad',bytes>32000);
+    }
+    changes();
+  }else{
+    dialPreview(); $('tolValue').textContent=(Number($('tolerance').value)/100).toFixed(2);
+    const tol=Number($('tolerance').value);
+    $('bitPlan').textContent=(tol<15?2:tol<50?4:6)+' bits per pair at this tolerance';
+    $('tolerance').setAttribute('aria-valuetext',$('tolValue').textContent);
+  }
+  if(!busy)tell($('status'));
+}
+function edited(){
+  update();
+  if(current&&!busy){$('result').hidden=true;current=null;markActive()}
+}
+function preset(){
+  $('before').value=sample;$('after').value=sample.replace('08:30','09:15');
+  edited();
+}
+function switchMode(next){
+  mode=next;
+  for(const key of Object.keys(modes)){
+    const chosen=key===next;
+    $(key).hidden=!chosen;
+    $(key+'Tab').setAttribute('aria-selected',String(chosen));
+    $(key+'Tab').tabIndex=chosen?0:-1;
+  }
+  const note=mode==='note';
+  $('headline').replaceChildren(document.createTextNode(note?'Share a ':'Explore '));
+  add($('headline'),'em',note?'revision':'phase transport');
+  $('description').textContent=note?'Edit either note. See how much SETU sends when the receiver already has an earlier copy.':'Send one phase sequence to four receivers. See how their simulated readings change the size of the shared message.';
+  $('result').hidden=!current||current.mode!==mode;
+  update(); markActive();
+}
+function lock(value){
+  busy=value;
+  for(const id of ['editor','phaseTab','noteTab','replay','refresh','reuse'])$(id).disabled=value;
+  document.querySelectorAll('.entry').forEach(e=>e.disabled=value);
+  $('transmit').setAttribute('aria-busy',String(value));
+  if(!value)$('refresh').disabled=loadingHistory;
+}
+function validateForm(){
+  if(mode==='phase'){
+    const s=$('phases').value;
+    if(!/^(?:[0-7]{2}){1,64}$/.test(s))return ['phases','Enter 2–128 digits from 0 to 7 in pairs.'];
+  }else{
+    if(!$('after').value.length)return ['after','Write a revised note before sending.'];
+    for(const id of ['after','before'])if(encoder.encode($(id).value).length>32000)
+      return [id,'Shorten this note to 32,000 UTF-8 bytes or less.'];
+  }
+}
+async function api(path,data){
+  const options={cache:'no-store'};
+  if(data!==undefined)Object.assign(options,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  let response;
+  try{response=await fetch('/api/'+path,options)}
+  catch{throw Error('Cannot reach the local RTA server. Check that it is running and try again.')}
+  let body;
+  try{body=await response.json()}catch{throw Error('Unexpected server response. Open the app through the local RTA server.')}
+  if(!response.ok)throw Error(body?.error||'Request failed ('+response.status+'). Try again.');
+  return body;
+}
+function checkRun(run){
+  if(!run||!(/^[a-f0-9]{32}$/i.test(run.id))||!['phase','note'].includes(run.mode)||
+     !Number.isFinite(Date.parse(run.created))||!Number.isInteger(run.receivers)||
+     run.receivers<1||!(/^[a-f0-9]{64}$/i.test(run.head)))throw Error('Invalid session record.');
+}
+function markActive(){
+  document.querySelectorAll('.entry').forEach(btn=>btn.setAttribute('aria-current',
+    String(!$('result').hidden&&current?.id===btn.dataset.id)));
+}
+async function historyList(){
+  if(loadingHistory)return;
+  loadingHistory=true;$('refresh').disabled=true;
+  const el=$('historyList'),status=$('historyStatus');
+  tell(status,'Reading local history…');
+  try{
+    const {runs}=await api('history');
+    if(!Array.isArray(runs))throw Error('Invalid history data.');
+    runs.forEach(checkRun);
+    el.replaceChildren();
+    for(const r of runs){
+      const btn=add(el,'button',null,'entry');
+      btn.type='button';btn.dataset.id=r.id;btn.disabled=busy;
+      const name=add(btn,'span',null,'row name');icon(name,r.mode);add(name,'span',modes[r.mode]);
+      add(btn,'time',prettyDate(r.created)).dateTime=r.created;
+      add(btn,'span',recCount(r.receivers),'who');
+      add(btn,'span',r.head.slice(0,12)+'…','mono');
+      icon(btn,'arrow');
+      btn.title='Inspect '+r.id;btn.addEventListener('click',()=>inspect(r.id));
+    }
+    if(!runs.length)add(el,'p','Send a note or phase sequence to start a local session.','empty');
+    markActive();tell(status);
+  }catch(error){tell(status,error.message,true)}
+  finally{loadingHistory=false;$('refresh').disabled=busy}
+}
+function display(r){
+  checkRun(r);
+  const fields=['bits','baseline_bits','packet_bytes','baseline_packet_bytes','submission_bytes','baseline_submission_bytes','events'];
+  if(!Array.isArray(r.deliveries)||r.deliveries.length!==r.receivers||
+      !r.deliveries.every(d=>typeof d.name==='string'&&/^[a-f0-9]{64}$/i.test(d.receipt)&&typeof d.match==='boolean')||
+      fields.some(f=>!Number.isSafeInteger(r[f])||r[f]<0)||typeof r.decoded!=='string')
+    throw Error('The server returned an incomplete receipt.');
+  current=r;switchMode(r.mode);
+  const note=r.mode==='note';
+  const ok=r.deliveries.filter(d=>d.match).length;
+  $('summary').textContent=modes[r.mode]+' delivery';
+  $('receiptDate').textContent=prettyDate(r.created)+' · '+r.id.slice(0,10);
+  $('outcome').textContent=ok===r.receivers?(note?'Received note matches the revision':'All '+ok+' receivers matched the sequence'):ok+' of '+r.receivers+' matched';
+  $('outcome').classList.toggle('bad',ok!==r.receivers);
+  $('recovered').textContent=note?'Reconstructed note':'Reconstructed phases';
+  $('decoded').textContent=r.decoded;$('decoded').classList.toggle('mono',!note);
+  $('reuse').hidden=!note;
+  $('portable').hidden=!note;
+  $('portable').href='/api/portable/'+r.id;
+  $('portable').title='Plaintext raw or delta file for another device. The checksum cannot identify the sender.';
+  const names={raw:'Full UTF-8',cut:'Shared prefix and suffix',dict:'Compression with the stored note',zip:'Compression without the stored note',P2:'2-bit paired residue',P4:'4-bit parity and residue',P6:'Full phase labels'};
+  $('codec').textContent=names[r.codec]||r.codec;
+  fields.slice(0,6).forEach(f=>$(f).textContent=count(r[f]));
+  const diff=r.baseline_submission_bytes-r.submission_bytes;
+  $('saving').textContent=diff===0?'Same SETU size as raw baseline':count(Math.abs(diff))+' bytes '+(diff>0?'less':'more')+' than raw via SETU';
+  $('comparisonHint').textContent='Raw uses '+(note?'UTF-8':'three bits per phase')+'. Body excludes padding. Packet is per receiver. SETU send includes encrypted submission overhead, excluding setup and replies, across '+recCount(r.receivers)+'.';
+  $('details').open=false;
+  $('detailsTitle').textContent='Inspect receipts and IEL log · '+count(r.events)+' event'+(r.events===1?'':'s');
+  const log=$('log');
+  log.replaceChildren();
+  function item(title,value){
+    const row=add(log,'div',null,'log');add(row,'span',title);add(row,'code',value);
+  }
+  item('Session ID',r.id);
+  item('IEL head',r.head);
+  item('SETU replies',count(r.ack_submission_bytes)+' bytes, tracked separately');
+  for(const [k,v] of Object.entries(r.candidates))item(names[k]||k,count(v)+' packet bytes');
+  r.deliveries.forEach(d=>item(d.name+' · '+(d.match?'match':'mismatch'),d.receipt));
+  $('download').href='/api/proof/'+r.id;
+  tell($('replayStatus'));
+  $('result').hidden=false;markActive();
+  $('summary').focus({preventScroll:true});
+  $('result').scrollIntoView({block:'start'});
+}
+async function inspect(id){
+  if(busy)return;
+  lock(true);tell($('historyStatus'),'Opening session…');
+  try{
+    const r=await api('run/'+id);
+    if(r.id!==id)throw Error('Session ID mismatch.');
+    display(r);tell($('historyStatus'));tell($('status'));
+  }catch(error){tell($('historyStatus'),error.message,true)}
+  finally{lock(false)}
+}
+$('reuse').addEventListener('click',()=>{
+  if(!current||current.mode!=='note'||busy)return;
+  $('before').value=current.decoded;
+  $('after').value=current.decoded;
+  edited();
+  $('after').focus();
+  $('after').setSelectionRange(0,0);
+  $('transmit').scrollIntoView({block:'start'});
+});
+$('transmit').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(busy)return;
+  const invalid=validateForm();
+  if(invalid){$(invalid[0]).focus();tell($('status'),invalid[1],true);return}
+  const data=mode==='note'?{mode,before:$('before').value,after:$('after').value}:
+    {mode,phases:$('phases').value,tolerance:Number($('tolerance').value)};
+  lock(true);$('sendLabel').textContent='Sending…';
+  tell($('status'),'Running SETU locally and recording the exchange in IEL…');
+  try{
+    const r=await api('send',data);
+    if(r.mode!==data.mode || r.decoded!==(data.after??data.phases))throw Error('Returned content does not match the submitted data. Check the session history.');
+    display(r);tell($('status'),'Session recorded.');await historyList();
+  }catch(error){tell($('status'),error.message,true)}
+  finally{lock(false);$('sendLabel').textContent='Send using SETU'}
+});
+$('replay').addEventListener('click',async()=>{
+  if(busy||!current)return;
+  lock(true);$('replayLabel').textContent='Replaying…';
+  tell($('replayStatus'),'Checking the recorded events…');
+  try{
+    const r=await api('replay/'+current.id,{});
+    if(r.ok!==true||r.head!==current.head||r.events!==current.events)throw Error('Replay disagrees with this session’s IEL record.');
+    tell($('replayStatus'),'Record consistent · '+count(r.events)+' events · matching IEL head');
+  }catch(error){tell($('replayStatus'),error.message,true)}
+  finally{lock(false);$('replayLabel').textContent='Replay log'}
+});
+for(const key of Object.keys(modes)){
+  const tab=$(key+'Tab');
+  tab.addEventListener('click',()=>switchMode(key));
+  tab.addEventListener('keydown',e=>{
+    if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+    e.preventDefault();
+    const next=e.key==='Home'?'note':e.key==='End'?'phase':key==='note'?'phase':'note';
+    switchMode(next);$(next+'Tab').focus();
+  });
+}
+$('refresh').addEventListener('click',historyList);
+$('restore').addEventListener('click',preset);
+$('editor').addEventListener('input',edited);
+preset();historyList();
+</script>
+</body>
+</html>

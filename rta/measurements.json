@@ -1,0 +1,105 @@
+[
+  {
+    "ack_submission_bytes": 5469,
+    "baseline_bits": 48,
+    "baseline_packet_bytes": 65,
+    "baseline_submission_bytes": 5433,
+    "bits": 48,
+    "candidates": {
+      "raw": 65,
+      "zip": 77
+    },
+    "case": "short",
+    "codec": "raw",
+    "events": 4,
+    "packet_bytes": 65,
+    "receivers": 1,
+    "submission_bytes": 5433
+  },
+  {
+    "ack_submission_bytes": 5469,
+    "baseline_bits": 2376,
+    "baseline_packet_bytes": 455,
+    "baseline_submission_bytes": 5953,
+    "bits": 1840,
+    "candidates": {
+      "raw": 455,
+      "zip": 367
+    },
+    "case": "cold",
+    "codec": "zip",
+    "events": 4,
+    "packet_bytes": 367,
+    "receivers": 1,
+    "submission_bytes": 5837
+  },
+  {
+    "ack_submission_bytes": 5469,
+    "baseline_bits": 2376,
+    "baseline_packet_bytes": 455,
+    "baseline_submission_bytes": 5953,
+    "bits": 64,
+    "candidates": {
+      "cut": 135,
+      "dict": 156,
+      "raw": 455,
+      "zip": 367
+    },
+    "case": "warm",
+    "codec": "cut",
+    "events": 4,
+    "packet_bytes": 135,
+    "receivers": 1,
+    "submission_bytes": 5529
+  },
+  {
+    "ack_submission_bytes": 21876,
+    "baseline_bits": 384,
+    "baseline_packet_bytes": 121,
+    "baseline_submission_bytes": 22020,
+    "bits": 128,
+    "candidates": {
+      "P2": 81,
+      "P6": 121
+    },
+    "case": "phase-0",
+    "codec": "P2",
+    "events": 7,
+    "packet_bytes": 81,
+    "receivers": 4,
+    "submission_bytes": 21812
+  },
+  {
+    "ack_submission_bytes": 21876,
+    "baseline_bits": 384,
+    "baseline_packet_bytes": 122,
+    "baseline_submission_bytes": 22036,
+    "bits": 256,
+    "candidates": {
+      "P4": 102,
+      "P6": 122
+    },
+    "case": "phase-15",
+    "codec": "P4",
+    "events": 7,
+    "packet_bytes": 102,
+    "receivers": 4,
+    "submission_bytes": 21924
+  },
+  {
+    "ack_submission_bytes": 21876,
+    "baseline_bits": 384,
+    "baseline_packet_bytes": 122,
+    "baseline_submission_bytes": 22036,
+    "bits": 384,
+    "candidates": {
+      "P6": 122
+    },
+    "case": "phase-50",
+    "codec": "P6",
+    "events": 7,
+    "packet_bytes": 122,
+    "receivers": 4,
+    "submission_bytes": 22036
+  }
+]

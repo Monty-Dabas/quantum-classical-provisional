@@ -71,6 +71,19 @@ jobs:
       - name: Run unit tests
         run: python -m pytest -q
 
+      - name: Set up Node for local SETU integration
+        if: matrix.python-version == '3.12' && matrix.extras == 'test'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Check Relational Internet, SETU delivery and IEL replay
+        if: matrix.python-version == '3.12' && matrix.extras == 'test'
+        run: |
+          python -B -m rta setup
+          python -B -m rta check
+          python -B -m unittest -v rta.integration_test
+
       - name: Replay relational phase recognition
         if: matrix.python-version == '3.12' && matrix.extras == 'test'
         run: |
