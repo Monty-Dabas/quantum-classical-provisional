@@ -6,7 +6,7 @@ import subprocess
 import webbrowser
 import zlib
 
-from . import bootstrap, ledger, portable
+from . import bootstrap, ledger, portable, evidence
 from .codec import canonical, loads, require
 
 WEB = bootstrap.HERE/"web/index.html"
@@ -48,9 +48,28 @@ class Handler(BaseHTTPRequestHandler):
             request = loads(self.rfile.read(size))
             if self.path == "/api/send":
                 return self.reply(200,ledger.run(request))
+            if self.path == "/api/evidence/evaluate":
+                return self.reply(200,evidence.evaluate(request))
+            if self.path == "/api/evidence/replay":
+                evidence.replay(request)
+                return self.reply(200,{"ok":True})
+            if self.path == "/api/proof/verify":
+                require(type(request) is dict and set(request)=={"proof","head"}
+                        and type(request["head"]) is str and ledger.HEAD.fullmatch(request["head"]),
+                        "Expected proof and independently retained head")
+                result = ledger.replay_proof(request["proof"],request["head"])
+                return self.reply(200,{"ok":True,"events":result["events"],"head":result["head"]})
             require(request=={},"Unexpected fields")
         elif self.path == "/":
             return self.reply(200,WEB.read_bytes(),"text/html")
+        elif self.path == "/evidence":
+            return self.reply(200,(WEB.parent/"evidence.html").read_bytes(),"text/html")
+        elif self.path == "/receive":
+            return self.reply(200,(WEB.parent/"receive.html").read_bytes(),"text/html")
+        elif self.path == "/receive/download":
+            return self.reply(200,(WEB.parent/"receive.html").read_bytes(),"text/html",filename="Relational_Internet_Receiver.html")
+        elif self.path == "/api/evidence/cases":
+            return self.reply(200,{"cases":evidence.cases()})
         elif self.path == "/api/history":
             return self.reply(200,{"runs":ledger.history()})
         elif self.path == "/favicon.ico":

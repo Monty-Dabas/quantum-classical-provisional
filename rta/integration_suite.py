@@ -8,7 +8,7 @@ from threading import Thread
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
-from . import ledger
+from . import ledger, evidence
 from .app import Handler, ThreadingHTTPServer
 
 
@@ -47,6 +47,39 @@ class TransportTests(unittest.TestCase):
                     ledger.bridge(dict(action="verify",rows=[row],packet=headers["packet"],
                                        baseline=headers["baseline"]))
             self.assertEqual(len(ledger.history(root)),2)
+
+    def test_covariant_evidence_and_cross_session_checkpoint(self):
+        from .codec import canonical
+        with ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
+            thread=Thread(target=server.serve_forever,daemon=True)
+            thread.start()
+            try:
+                url=f"http://127.0.0.1:{server.server_port}"
+                def post(path,body):
+                    req=Request(url+"/api/"+path,data=canonical(body).encode(),
+                                headers={"Origin":url,"Content-Type":"application/json"})
+                    with urlopen(req,timeout=15) as f:
+                        return json.load(f)
+                for case,want in [("grid-site","REQUEST_EVIDENCE"),
+                                  ("grid-completed","RELEASE_TYPED_VALUE")]:
+                    result=post("evidence/evaluate",{"claim_id":case,"value":50})
+                    self.assertEqual(result["record"]["tau"]["payload"]["decision"],want)
+                    self.assertEqual(post("evidence/replay",{"certificate":result,"head":result["head"]}),{"ok":True})
+                    with self.assertRaises(HTTPError) as err:
+                        post("evidence/replay",{"certificate":result,"head":"0"*64})
+                    self.assertEqual(err.exception.code,400)
+                with TemporaryDirectory() as d:
+                    root=Path(d)
+                    report=ledger.run({"mode":"note","before":"old","after":"new"},root)
+                    proof,_=ledger.get(report["id"],root)
+                    self.assertTrue(post("proof/verify",{"proof":proof,"head":proof["head"]})["ok"])
+                    with self.assertRaises(HTTPError):
+                        post("proof/verify",{"proof":proof,"head":"0"*64})
+                for page,expected in [("/receive","Receive a revision anywhere"),("/evidence","Trust you can check")]:
+                    with urlopen(url+page,timeout=10) as f:self.assertIn(expected,f.read().decode())
+            finally:
+                server.shutdown()
+                thread.join()
 
     def test_browser_boundary(self):
         with ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:

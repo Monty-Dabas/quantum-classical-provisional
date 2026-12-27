@@ -12,11 +12,11 @@ from time import sleep
 
 HERE = Path(__file__).resolve().parent
 MOBILE = "0a462cc3fb64910e3ffffdbee50d237378517faf"
-IEL = "a58fb09bb07cd12552864bb65b62baac616a16c5"
+IEL = "343299ca7ecaa84d58caf1017660dc7ba11ac415"
 PIN = {"mobile":f"Publications/{MOBILE}/setu/mobile", "iel":f"IEL-Information-Entropy-Ledger/{IEL}"}
 FILES = json.loads((HERE/"deps/sources.json").read_text())
 HOME = Path(os.environ.get("RTA_HOME", Path.home()/".rta-local")).expanduser().resolve()
-DEPS = HOME/"deps-v1"
+DEPS = HOME/"deps-v2"
 
 
 def validate(name, data):

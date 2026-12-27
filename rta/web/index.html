@@ -186,6 +186,7 @@ footer .ico{margin-top:1px}
       <g stroke="currentColor" opacity=".5"><circle cx="11" cy="39" r="9"/><circle cx="234" cy="39" r="9"/></g>
     </svg>
   </div>
+  <p style="display:flex;gap:16px;flex-wrap:wrap;margin:0 0 18px;font-size:14px"><a class="link" href="/evidence">Evidence before action</a><a class="link" href="/receive">Independent receiver</a><a class="link" href="/receive/download">Download offline receiver</a></p>
   <form id="transmit" novalidate>
     <fieldset id="editor">
       <div class="box">
@@ -204,6 +205,7 @@ footer .ico{margin-top:1px}
           </div>
           <div class="row between compare">
             <div id="difference" aria-label="Changed text preview"></div>
+            <button class="link" type="button" id="exportPrior">Save earlier copy</button>
             <button class="link" type="button" id="restore"><svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg>Restore sample</button>
           </div>
         </div>
@@ -561,6 +563,11 @@ for(const key of Object.keys(modes)){
     switchMode(next);$(next+'Tab').focus();
   });
 }
+$('exportPrior').addEventListener('click',()=>{
+  const url=URL.createObjectURL(new Blob([encoder.encode($('before').value)],{type:'text/plain;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download='earlier-note.txt';a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
 $('refresh').addEventListener('click',historyList);
 $('restore').addEventListener('click',preset);
 $('editor').addEventListener('input',edited);
