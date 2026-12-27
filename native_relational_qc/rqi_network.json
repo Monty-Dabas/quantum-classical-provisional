@@ -1,0 +1,21 @@
+{
+  "schema": "rqi-network-1",
+  "source": "Alice",
+  "target": "Bob",
+  "links": [
+    ["Alice", "A", "19/20"], ["A", "Bob", "19/20"],
+    ["Alice", "B", "4/5"], ["B", "Bob", "4/5"],
+    ["Alice", "C", "9/10"], ["C", "Bob", "9/10"]
+  ],
+  "max_hops": 2,
+  "swap_success": "1/2",
+  "min_process_fidelity": "19/20",
+  "pilot_attempts_per_route": 4096,
+  "family_alpha": "1/100",
+  "service_slots": 100000,
+  "noise_groups": [
+    [[0,1], [["II","1/2"],["ZI","1/2"]]],
+    [[2,3], [["II","24/25"],["XI","1/25"]]],
+    [[4,5], [["II","159/200"],["IX","1/200"],["XI","1/200"],["XX","39/200"]]]
+  ]
+}
