@@ -39,6 +39,9 @@ def derive(req, sid, created, evidence, verify_mobile):
     """Recompute packet and outcomes independently of recorded decisions."""
     require(type(sid) is str and SID.fullmatch(sid) and type(created) is str, "Bad run ID")
     require(datetime.fromisoformat(created).tzinfo is not None, "Time zone missing")
+    if req.get("mode") == "lambda":
+        from .lambda_transport import derive as derive_lambda
+        return derive_lambda(req,sid,created,evidence,verify_mobile)
     plan, raw, sizes = prepare(req,sid)
     side = caches(req)
     text, base = plan["packet"],raw["packet"]
@@ -90,7 +93,7 @@ def replay_proof(proof, expected_head=None):
     if expected_head is not None:
         require(proof["head"]==expected_head, "External checkpoint mismatch")
     rows = proof["records"]
-    require(type(rows) is list and len(rows) in (4,7), "Incomplete history")
+    require(type(rows) is list and 4 <= len(rows) <= 7, "Incomplete history")
     with TemporaryDirectory() as tmp:
         temp = Path(tmp)
         (temp/storage.LEDGER_FILE).write_text("".join(canonical(r)+"\n" for r in rows),encoding="utf8")
@@ -123,9 +126,15 @@ def run(req, root=ROOT):
     core, storage = iel()
     sid = uuid4().hex
     created = datetime.now(timezone.utc).isoformat()
-    plan, raw, _ = prepare(req,sid)
-    evidence = bridge({"action":"send","id":sid,"packet":plan["packet"],
-                       "baseline":raw["packet"],"caches":caches(req)})
+    if type(req) is dict and req.get("mode") == "lambda":
+        from .lambda_transport import prepare as prepare_lambda
+        packets, _, fallback = prepare_lambda(req,sid)
+        evidence = bridge({"action":"lambda-send","id":sid,"packets":packets,
+                           "fallback":fallback,"caches":req["caches"]})
+    else:
+        plan, raw, _ = prepare(req,sid)
+        evidence = bridge({"action":"send","id":sid,"packet":plan["packet"],
+                           "baseline":raw["packet"],"caches":caches(req)})
     events,_ = derive(req,sid,created,evidence,False)
     root.mkdir(parents=True,mode=0o700,exist_ok=True)
     with TemporaryDirectory(dir=root) as tmp:
