@@ -1,0 +1,525 @@
+{
+  "evidence": "synthetic only",
+  "model": {
+    "channels": {
+      "Alice>A>Bob": {
+        "conventional_joint": [
+          "1/2",
+          "0",
+          "1/2",
+          "0"
+        ],
+        "independent_links": [
+          "1/2",
+          "0",
+          "1/2",
+          "0"
+        ],
+        "recognition": [
+          "1/2",
+          "0",
+          "1/2",
+          "0"
+        ],
+        "signs_XX_ZZ_minusYY": [
+          "0",
+          "1",
+          "0"
+        ]
+      },
+      "Alice>B>Bob": {
+        "conventional_joint": [
+          "24/25",
+          "1/25",
+          "0",
+          "0"
+        ],
+        "independent_links": [
+          "24/25",
+          "1/25",
+          "0",
+          "0"
+        ],
+        "recognition": [
+          "24/25",
+          "1/25",
+          "0",
+          "0"
+        ],
+        "signs_XX_ZZ_minusYY": [
+          "1",
+          "23/25",
+          "23/25"
+        ]
+      },
+      "Alice>C>Bob": {
+        "conventional_joint": [
+          "99/100",
+          "1/100",
+          "0",
+          "0"
+        ],
+        "independent_links": [
+          "17/25",
+          "8/25",
+          "0",
+          "0"
+        ],
+        "recognition": [
+          "99/100",
+          "1/100",
+          "0",
+          "0"
+        ],
+        "signs_XX_ZZ_minusYY": [
+          "1",
+          "49/50",
+          "49/50"
+        ]
+      }
+    },
+    "rates": {
+      "Alice>A>Bob": "361/800",
+      "Alice>B>Bob": "8/25",
+      "Alice>C>Bob": "81/200"
+    },
+    "services": {
+      "bell": {
+        "conventional_joint": {
+          "conditional_score": "99/100",
+          "expected_heralds": "40500",
+          "herald_rate": "81/200",
+          "qualifying_rate": "81/200",
+          "route": "Alice>C>Bob",
+          "threshold_met": true
+        },
+        "independent_links": {
+          "conditional_score": "24/25",
+          "expected_heralds": "32000",
+          "herald_rate": "8/25",
+          "qualifying_rate": "8/25",
+          "route": "Alice>B>Bob",
+          "threshold_met": true
+        },
+        "rate_only": {
+          "conditional_score": "1/2",
+          "expected_heralds": "45125",
+          "herald_rate": "361/800",
+          "qualifying_rate": "0",
+          "route": "Alice>A>Bob",
+          "threshold_met": false
+        },
+        "recognition": {
+          "conditional_score": "99/100",
+          "expected_heralds": "40500",
+          "herald_rate": "81/200",
+          "qualifying_rate": "81/200",
+          "route": "Alice>C>Bob",
+          "threshold_met": true
+        }
+      },
+      "remote_cnot": {
+        "conventional_joint": {
+          "conditional_score": "99/100",
+          "expected_heralds": "40500",
+          "herald_rate": "81/200",
+          "qualifying_rate": "81/200",
+          "route": "Alice>C>Bob",
+          "threshold_met": true
+        },
+        "independent_links": {
+          "conditional_score": "24/25",
+          "expected_heralds": "32000",
+          "herald_rate": "8/25",
+          "qualifying_rate": "8/25",
+          "route": "Alice>B>Bob",
+          "threshold_met": true
+        },
+        "rate_only": {
+          "conditional_score": "1/2",
+          "expected_heralds": "45125",
+          "herald_rate": "361/800",
+          "qualifying_rate": "0",
+          "route": "Alice>A>Bob",
+          "threshold_met": false
+        },
+        "recognition": {
+          "conditional_score": "99/100",
+          "expected_heralds": "40500",
+          "herald_rate": "81/200",
+          "qualifying_rate": "81/200",
+          "route": "Alice>C>Bob",
+          "threshold_met": true
+        }
+      },
+      "teleport": {
+        "conventional_joint": {
+          "conditional_score": "99/100",
+          "expected_heralds": "40500",
+          "herald_rate": "81/200",
+          "qualifying_rate": "81/200",
+          "route": "Alice>C>Bob",
+          "threshold_met": true
+        },
+        "independent_links": {
+          "conditional_score": "24/25",
+          "expected_heralds": "32000",
+          "herald_rate": "8/25",
+          "qualifying_rate": "8/25",
+          "route": "Alice>B>Bob",
+          "threshold_met": true
+        },
+        "rate_only": {
+          "conditional_score": "1/2",
+          "expected_heralds": "45125",
+          "herald_rate": "361/800",
+          "qualifying_rate": "0",
+          "route": "Alice>A>Bob",
+          "threshold_met": false
+        },
+        "recognition": {
+          "conditional_score": "99/100",
+          "expected_heralds": "40500",
+          "herald_rate": "81/200",
+          "qualifying_rate": "81/200",
+          "route": "Alice>C>Bob",
+          "threshold_met": true
+        }
+      },
+      "x_truth": {
+        "conventional_joint": {
+          "conditional_score": "1",
+          "expected_heralds": "40500",
+          "herald_rate": "81/200",
+          "qualifying_rate": "81/200",
+          "route": "Alice>C>Bob",
+          "threshold_met": true
+        },
+        "independent_links": {
+          "conditional_score": "1",
+          "expected_heralds": "40500",
+          "herald_rate": "81/200",
+          "qualifying_rate": "81/200",
+          "route": "Alice>C>Bob",
+          "threshold_met": true
+        },
+        "rate_only": {
+          "conditional_score": "1/2",
+          "expected_heralds": "45125",
+          "herald_rate": "361/800",
+          "qualifying_rate": "0",
+          "route": "Alice>A>Bob",
+          "threshold_met": false
+        },
+        "recognition": {
+          "conditional_score": "1",
+          "expected_heralds": "40500",
+          "herald_rate": "81/200",
+          "qualifying_rate": "81/200",
+          "route": "Alice>C>Bob",
+          "threshold_met": true
+        }
+      },
+      "z_truth": {
+        "conventional_joint": {
+          "conditional_score": "1",
+          "expected_heralds": "45125",
+          "herald_rate": "361/800",
+          "qualifying_rate": "361/800",
+          "route": "Alice>A>Bob",
+          "threshold_met": true
+        },
+        "independent_links": {
+          "conditional_score": "1",
+          "expected_heralds": "45125",
+          "herald_rate": "361/800",
+          "qualifying_rate": "361/800",
+          "route": "Alice>A>Bob",
+          "threshold_met": true
+        },
+        "rate_only": {
+          "conditional_score": "1",
+          "expected_heralds": "45125",
+          "herald_rate": "361/800",
+          "qualifying_rate": "361/800",
+          "route": "Alice>A>Bob",
+          "threshold_met": true
+        },
+        "recognition": {
+          "conditional_score": "1",
+          "expected_heralds": "45125",
+          "herald_rate": "361/800",
+          "qualifying_rate": "361/800",
+          "route": "Alice>A>Bob",
+          "threshold_met": true
+        }
+      }
+    }
+  },
+  "native": {
+    "CNOT_generators_and_products": [
+      "+XXXI",
+      "+ZZIZ",
+      "-YYXZ",
+      "+ZIZI",
+      "-YXYI",
+      "+IZZZ",
+      "-XYYZ",
+      "+IXIX",
+      "+XIXX",
+      "-ZYIY",
+      "-YZXY",
+      "+ZXZX",
+      "-YIYX",
+      "-IYZY",
+      "-XZYY"
+    ],
+    "control_fidelities": {
+      "no_gate_feedforward": "1/4",
+      "no_swap_feedforward": "1/4",
+      "out_of_model_xx": "0"
+    },
+    "exact_circuits": 48,
+    "profiles": {
+      "II": "+++++++++++++++",
+      "IX": "+--++--++--++--",
+      "IY": "--++--++--++--+",
+      "IZ": "-+-+-+-+-+-+-+-",
+      "XI": "+--++--++--++--",
+      "XX": "+++++++++++++++",
+      "XY": "-+-+-+-+-+-+-+-",
+      "XZ": "--++--++--++--+",
+      "YI": "--++--++--++--+",
+      "YX": "-+-+-+-+-+-+-+-",
+      "YY": "+++++++++++++++",
+      "YZ": "+--++--++--++--",
+      "ZI": "-+-+-+-+-+-+-+-",
+      "ZX": "--++--++--++--+",
+      "ZY": "+--++--++--++--",
+      "ZZ": "+++++++++++++++"
+    }
+  },
+  "network": {
+    "family_alpha": "1/100",
+    "links": [
+      [
+        "Alice",
+        "A",
+        "19/20"
+      ],
+      [
+        "A",
+        "Bob",
+        "19/20"
+      ],
+      [
+        "Alice",
+        "B",
+        "4/5"
+      ],
+      [
+        "B",
+        "Bob",
+        "4/5"
+      ],
+      [
+        "Alice",
+        "C",
+        "9/10"
+      ],
+      [
+        "C",
+        "Bob",
+        "9/10"
+      ]
+    ],
+    "max_hops": 2,
+    "min_process_fidelity": "19/20",
+    "noise_groups": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          [
+            "II",
+            "1/2"
+          ],
+          [
+            "ZI",
+            "1/2"
+          ]
+        ]
+      ],
+      [
+        [
+          2,
+          3
+        ],
+        [
+          [
+            "II",
+            "24/25"
+          ],
+          [
+            "XI",
+            "1/25"
+          ]
+        ]
+      ],
+      [
+        [
+          4,
+          5
+        ],
+        [
+          [
+            "II",
+            "159/200"
+          ],
+          [
+            "IX",
+            "1/200"
+          ],
+          [
+            "XI",
+            "1/200"
+          ],
+          [
+            "XX",
+            "39/200"
+          ]
+        ]
+      ]
+    ],
+    "pilot_attempts_per_route": 4096,
+    "schema": "rqi-network-1",
+    "service_slots": 100000,
+    "source": "Alice",
+    "swap_success": "1/2",
+    "target": "Bob"
+  },
+  "pilot": {
+    "attempts": 12288,
+    "evidence": "conditional on the declared sampling contract",
+    "family_threshold": "1/300",
+    "link_reservations": 24576,
+    "null_pass_probability": "73/75",
+    "reference_pairs": 9516,
+    "route": "Alice>C>Bob",
+    "routes": {
+      "Alice>A>Bob": {
+        "eligible": false,
+        "heralds": 1852,
+        "p_upper_trillionths": null,
+        "passes": 1343,
+        "rate": "463/1024"
+      },
+      "Alice>B>Bob": {
+        "eligible": false,
+        "heralds": 1255,
+        "p_upper_trillionths": 193784763147,
+        "passes": 1227,
+        "rate": "1255/4096"
+      },
+      "Alice>C>Bob": {
+        "eligible": true,
+        "heralds": 1651,
+        "p_upper_trillionths": 869059,
+        "passes": 1635,
+        "rate": "1651/4096"
+      }
+    },
+    "swap_reservations": 12288
+  },
+  "schema": "rqi-certificate-1",
+  "seed": 20261227,
+  "star": {
+    "identified_phase": {
+      "0:00": 0,
+      "0:01": 4,
+      "0:10": 4,
+      "0:11": 0,
+      "1:00": 1,
+      "1:01": 5,
+      "1:10": 5,
+      "1:11": 1,
+      "2:00": 2,
+      "2:01": 6,
+      "2:10": 6,
+      "2:11": 2,
+      "3:00": 3,
+      "3:01": 7,
+      "3:10": 7,
+      "3:11": 3,
+      "4:00": 4,
+      "4:01": 0,
+      "4:10": 0,
+      "4:11": 4,
+      "5:00": 5,
+      "5:01": 1,
+      "5:10": 1,
+      "5:11": 5,
+      "6:00": 6,
+      "6:01": 2,
+      "6:10": 2,
+      "6:11": 6,
+      "7:00": 7,
+      "7:01": 3,
+      "7:10": 3,
+      "7:11": 7
+    },
+    "minimum_settings": 2,
+    "session": {
+      "conventional_joint_fidelity": "99/100",
+      "decision": "MODEL_ELIGIBLE",
+      "evidence": "declared synthetic model only",
+      "independence_prediction": "1/2",
+      "marginals_only_bounds": [
+        "0",
+        "1"
+      ],
+      "paired_herald_probability": "81/100",
+      "recognition_fidelity": "99/100",
+      "request": {
+        "epoch": 1,
+        "joint_z": {
+          "00": "99/200",
+          "01": "1/200",
+          "10": "1/200",
+          "11": "99/200"
+        },
+        "links": [
+          {
+            "epoch": 1,
+            "from": "Hub",
+            "session": "demo7",
+            "success": "9/10",
+            "to": "Left"
+          },
+          {
+            "epoch": 1,
+            "from": "Hub",
+            "session": "demo7",
+            "success": "9/10",
+            "to": "Right"
+          }
+        ],
+        "min_fidelity": "19/20",
+        "participants": [
+          "Hub",
+          "Left",
+          "Right"
+        ],
+        "phase": 1,
+        "schema": "rqi-star-1",
+        "session": "demo7"
+      },
+      "resource_fidelities": [
+        "1/2",
+        "1/2"
+      ]
+    }
+  }
+}

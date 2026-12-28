@@ -1,0 +1,10 @@
+{
+  "schema":"rqi-star-1", "session":"demo7", "epoch":1,
+  "participants":["Hub","Left","Right"],
+  "links":[
+    {"session":"demo7","epoch":1,"from":"Hub","to":"Left","success":"9/10"},
+    {"session":"demo7","epoch":1,"from":"Hub","to":"Right","success":"9/10"}
+  ],
+  "phase":1, "min_fidelity":"19/20",
+  "joint_z":{"00":"99/200","01":"1/200","10":"1/200","11":"99/200"}
+}
