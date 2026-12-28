@@ -35,4 +35,4 @@ include-package-data = true
 native_relational_qc = ["*.md", "*.json", "*.txt", "*.sha256", "**/*.json", "**/*.txt", "**/*.sha256", "**/*.md"]
 phase_seam_foundation = ["*.md", "*.json", "*.txt", "**/*.md", "**/*.json", "**/*.txt", "**/*.gds", "**/LICENSE"]
 
-rta = ["*.json", "*.md", "*.mjs", "deps/*.json", "web/*.html"]
+rta = ["*.json", "*.md", "*.txt", "*.mjs", "deps/*.json", "web/*.html"]
