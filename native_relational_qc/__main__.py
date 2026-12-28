@@ -21,6 +21,9 @@ def main(argv=None):
     if argv and argv[0] == 'check':
         from .check import main as check_main
         return check_main(argv[1:])
+    if argv and argv[0] == 'return-witness':
+        from .return_witness import main as return_witness_main
+        return return_witness_main(argv[1:])
     if argv and argv[0] == 'phase-shot':
         from .phase_shot import main as shot_main
         return shot_main(argv[1:])
@@ -64,6 +67,7 @@ def main(argv=None):
         'Four-target search: nrqc grover-cloud --help; '
         'Custom exact circuits: nrqc calculate INPUT.json --out RESULT.json; '
         'backend acceptance report: nrqc check INPUT.json (or nrqc check --table); '
+        'loss-inclusive return diagnostic: nrqc return-witness demo --depth 4; '
         'sample one known clock reading: nrqc phase-shot six --bits 8; '
         'goal-directed exact circuit construction: nrqc synthesize GOAL.json; '
         'Run nrqc panini-sandhi --help for vowel junctions and reverse search. '

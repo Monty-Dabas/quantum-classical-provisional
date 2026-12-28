@@ -9,6 +9,10 @@ ideal-model computations; structured wide registers do not establish general
 
 **[Which gate order did a Bell pair experience?](BELL_MEMORY.md)** H then S and S then H have the same local readings and the same ZZ expectation. XZ distinguishes them. The exact simulator identifies 24 ideal Clifford actions in six fixed settings or at most five adaptive settings. A conventional adaptive scan ties the 3.5-setting mean. [Theory citations and scope](BELL_MEMORY.md#where-the-framework-enters) · [Replay certificate](bell_memory_certificate.json).
 
+## Loss-inclusive Recognition Return Witness
+
+[Working application and proofs](RETURN_WITNESS.md) — run `nrqc return-witness demo --depth 4`; export a frozen plan and reference circuit, account for positive, negative and missing counts, and independently replay the result. The native calculator demonstrates earliest-visible-return contrast and conditional cosine-mode bounds. Exact erasure-aware tests withhold ambiguous identifications. [Frozen certificate](return_witness_certificate.json). Local exact ideal computation and seeded simulations, not physical acquisition.
+
 ## Observation completion and phase recognition
 
 The [relational phase-recognition experiment](RELATIONAL_QUANTUM_CALCULATOR.md) calls the existing exact backend and certifies minimal observation sets for a declared eight-phase GHZ family, with all 80 expectations matching the analytic reference at widths 2 and 2,056. It refuses unresolved phase claims. Use `python3.12 native_relational_qc/relational_quantum_calculator.py --verify native_relational_qc/relational_quantum_result.json` from the repository root after installing the package. This does not claim physical qubits, arbitrary-wide simulation or hardware performance.
