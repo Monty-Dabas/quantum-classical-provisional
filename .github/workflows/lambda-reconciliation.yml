@@ -1,7 +1,7 @@
 name: Lambda return reconciliation
 on:
   push:
-    branches: [main]
+    branches: [master]
     paths:
       - 'rta/lambda_reconcile*.py'
       - 'rta/lambda_reconcile_fixture.txt'
