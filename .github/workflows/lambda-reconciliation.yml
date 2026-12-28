@@ -1,0 +1,35 @@
+name: Lambda return reconciliation
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'rta/lambda_reconcile*.py'
+      - 'rta/lambda_reconcile_fixture.txt'
+      - 'rta/LAMBDA_RECONCILE*.md'
+      - 'rta/LAMBDA_RECONCILE_CERTIFICATE.json'
+      - 'tests/test_lambda_reconcile.py'
+      - '.github/workflows/lambda-reconciliation.yml'
+  pull_request:
+    paths:
+      - 'rta/lambda_reconcile*.py'
+      - 'rta/lambda_reconcile_fixture.txt'
+      - 'rta/LAMBDA_RECONCILE*.md'
+      - 'rta/LAMBDA_RECONCILE_CERTIFICATE.json'
+      - 'tests/test_lambda_reconcile.py'
+      - '.github/workflows/lambda-reconciliation.yml'
+permissions:
+  contents: read
+jobs:
+  exact-reconciliation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: '3.12'
+      - run: python -B -m rta.lambda_reconcile_benchmark --check rta/LAMBDA_RECONCILE_CERTIFICATE.json
+      - run: python -B -m unittest discover -s tests -p test_lambda_reconcile.py -v
+      - run: git diff --exit-code
