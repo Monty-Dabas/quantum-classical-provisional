@@ -164,6 +164,7 @@ footer .ico{margin-top:1px}
     <div class="tabs row" role="tablist" aria-label="Transmission type">
       <button id="noteTab" role="tab" aria-selected="true" aria-controls="note"><svg class="ico" aria-hidden="true"><use href="#i-note"/></svg>Shared note</button>
       <button id="phaseTab" role="tab" aria-selected="false" aria-controls="phase" tabindex="-1"><svg class="ico" aria-hidden="true"><use href="#i-phase"/></svg>Phase lab</button>
+      <button id="lambdaTab" role="tab" aria-selected="false" aria-controls="lambda" tabindex="-1">Λ cache repair</button>
     </div>
     <div class="device" title="Two endpoints simulated on this computer"><svg class="ico" aria-hidden="true"><use href="#i-device"/></svg><span>Local prototype</span></div>
   </div>
@@ -236,6 +237,24 @@ footer .ico{margin-top:1px}
             </div>
           </div>
         </div>
+        <div role="tabpanel" aria-labelledby="lambdaTab" id="lambda" hidden>
+          <div class="split">
+            <div class="pad">
+              <div class="row between"><label class="field" for="lambdaTarget">Sender target</label><output class="meter" id="lambdaSize"></output></div>
+              <textarea id="lambdaTarget" dir="auto" spellcheck="false"></textarea>
+              <label class="field" for="lambdaBudget">Maximum byte substitutions</label>
+              <input id="lambdaBudget" type="number" min="1" max="64" value="16">
+              <p>One packet is generated without knowing either receiver’s cache. Different lengths or excess changes may need a full fallback.</p>
+              <button type="button" class="link" id="lambdaPreset">Load 12 KB sample with one stale cache</button>
+            </div>
+            <div class="pad">
+              <label class="field" for="lambdaCache1">Receiver 1 cache</label>
+              <textarea id="lambdaCache1" dir="auto" spellcheck="false"></textarea>
+              <label class="field" for="lambdaCache2">Receiver 2 cache (blank means no prior)</label>
+              <textarea id="lambdaCache2" dir="auto" spellcheck="false"></textarea>
+            </div>
+          </div>
+        </div>
         <div class="actions row between">
           <small>Runs on one computer. Local history stores both notes in plain text. Use sample data only. Exports include plaintext.</small>
           <button class="btn primary" id="send" type="submit"><span id="sendLabel">Send using SETU</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
@@ -272,6 +291,15 @@ footer .ico{margin-top:1px}
             </tbody>
           </table>
           <small id="comparisonHint"></small>
+          <div id="networkComparison" hidden>
+            <h3 style="margin-top:20px">Measured loopback HTTP bodies</h3>
+            <table>
+              <thead><tr><th>Method</th><th>Setup (B)</th><th>Exchange (B)</th><th>Total (B)</th></tr></thead>
+              <tbody id="networkRows"></tbody>
+            </table>
+            <p id="networkSummary"></p>
+            <small>Request and response JSON bodies, including acknowledgements and fallback. Excludes HTTP headers, TCP/IP, TLS and WAN effects.</small>
+          </div>
         </div>
       </div>
       <details id="details">
@@ -310,7 +338,7 @@ const encoder=new TextEncoder();
 const nfmt=new Intl.NumberFormat('en-US');
 const dfmt=new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
 const prettyDate=iso=>dfmt.format(new Date(iso));
-const modes={note:'Shared note',phase:'Phase lab'};
+const modes={note:'Shared note',phase:'Phase lab',lambda:'Λ cache repair'};
 const count=n=>nfmt.format(n);
 const recCount=n=>count(n)+' receiver'+(n===1?'':'s');
 const ns='http://www.w3.org/2000/svg';
@@ -370,6 +398,8 @@ function update(){
       $(output).textContent=count(bytes)+' B';$(output).classList.toggle('bad',bytes>32000);
     }
     changes();
+  }else if(mode==='lambda'){
+    $('lambdaSize').textContent=count(encoder.encode($('lambdaTarget').value).length)+' B';
   }else{
     dialPreview(); $('tolValue').textContent=(Number($('tolerance').value)/100).toFixed(2);
     const tol=Number($('tolerance').value);
@@ -386,6 +416,15 @@ function preset(){
   $('before').value=sample;$('after').value=sample.replace('08:30','09:15');
   edited();
 }
+function lambdaPreset(){
+  let state=123456789, text='';
+  for(let i=0;i<12000;i++){state=(Math.imul(state,1664525)+1013904223)>>>0;text+=String.fromCharCode(33+(state>>>16)%94);}
+  $('lambdaTarget').value=text;
+  $('lambdaBudget').value=16;
+  $('lambdaCache1').value=text.slice(0,99)+' '+text.slice(100);
+  $('lambdaCache2').value=text.slice(0,-1);
+  edited();
+}
 function switchMode(next){
   mode=next;
   for(const key of Object.keys(modes)){
@@ -395,15 +434,15 @@ function switchMode(next){
     $(key+'Tab').tabIndex=chosen?0:-1;
   }
   const note=mode==='note';
-  $('headline').replaceChildren(document.createTextNode(note?'Share a ':'Explore '));
-  add($('headline'),'em',note?'revision':'phase transport');
-  $('description').textContent=note?'Edit either note. See how much SETU sends when the receiver already has an earlier copy.':'Send one phase sequence to four receivers. See how their simulated readings change the size of the shared message.';
+  $('headline').replaceChildren(document.createTextNode(note?'Share a ':mode==='lambda'?'Repair a ':'Explore '));
+  add($('headline'),'em',note?'revision':mode==='lambda'?'cached file':'phase transport');
+  $('description').textContent=note?'Edit either note. See how much SETU sends when the receiver already has an earlier copy.':mode==='lambda'?'Compare a cache-blind Λ packet with raw and zlib delivery over the same local SETU transport.':'Send one phase sequence to four receivers. See how their simulated readings change the size of the shared message.';
   $('result').hidden=!current||current.mode!==mode;
   update(); markActive();
 }
 function lock(value){
   busy=value;
-  for(const id of ['editor','phaseTab','noteTab','replay','refresh','reuse'])$(id).disabled=value;
+  for(const id of ['editor','phaseTab','noteTab','lambdaTab','replay','refresh','reuse'])$(id).disabled=value;
   document.querySelectorAll('.entry').forEach(e=>e.disabled=value);
   $('transmit').setAttribute('aria-busy',String(value));
   if(!value)$('refresh').disabled=loadingHistory;
@@ -412,6 +451,11 @@ function validateForm(){
   if(mode==='phase'){
     const s=$('phases').value;
     if(!/^(?:[0-7]{2}){1,64}$/.test(s))return ['phases','Enter 2–128 digits from 0 to 7 in pairs.'];
+  }else if(mode==='lambda'){
+    const n=encoder.encode($('lambdaTarget').value).length,k=Number($('lambdaBudget').value);
+    if(n<2||n>32000)return ['lambdaTarget','Target must be 2–32,000 UTF-8 bytes.'];
+    if(!Number.isInteger(k)||k<1||k>Math.min(64,Math.floor(n/2)))return ['lambdaBudget','Choose a valid integer repair budget (1–64).'];
+    for(const id of ['lambdaCache1','lambdaCache2'])if(encoder.encode($(id).value).length>32000)return [id,'Cache exceeds 32,000 bytes.'];
   }else{
     if(!$('after').value.length)return ['after','Write a revised note before sending.'];
     for(const id of ['after','before'])if(encoder.encode($(id).value).length>32000)
@@ -430,7 +474,7 @@ async function api(path,data){
   return body;
 }
 function checkRun(run){
-  if(!run||!(/^[a-f0-9]{32}$/i.test(run.id))||!['phase','note'].includes(run.mode)||
+  if(!run||!(/^[a-f0-9]{32}$/i.test(run.id))||!['phase','note','lambda'].includes(run.mode)||
      !Number.isFinite(Date.parse(run.created))||!Number.isInteger(run.receivers)||
      run.receivers<1||!(/^[a-f0-9]{64}$/i.test(run.head)))throw Error('Invalid session record.');
 }
@@ -451,7 +495,7 @@ async function historyList(){
     for(const r of runs){
       const btn=add(el,'button',null,'entry');
       btn.type='button';btn.dataset.id=r.id;btn.disabled=busy;
-      const name=add(btn,'span',null,'row name');icon(name,r.mode);add(name,'span',modes[r.mode]);
+      const name=add(btn,'span',null,'row name');icon(name,r.mode==='lambda'?'note':r.mode);add(name,'span',modes[r.mode]);
       add(btn,'time',prettyDate(r.created)).dateTime=r.created;
       add(btn,'span',recCount(r.receivers),'who');
       add(btn,'span',r.head.slice(0,12)+'…','mono');
@@ -475,20 +519,35 @@ function display(r){
   const ok=r.deliveries.filter(d=>d.match).length;
   $('summary').textContent=modes[r.mode]+' delivery';
   $('receiptDate').textContent=prettyDate(r.created)+' · '+r.id.slice(0,10);
-  $('outcome').textContent=ok===r.receivers?(note?'Received note matches the revision':'All '+ok+' receivers matched the sequence'):ok+' of '+r.receivers+' matched';
+  $('outcome').textContent=ok===r.receivers?(note?'Received note matches the revision':r.mode==='lambda'?'All '+ok+' receivers recovered the exact target':'All '+ok+' receivers matched the sequence'):ok+' of '+r.receivers+' matched';
   $('outcome').classList.toggle('bad',ok!==r.receivers);
-  $('recovered').textContent=note?'Reconstructed note':'Reconstructed phases';
+  $('recovered').textContent=note?'Reconstructed note':r.mode==='lambda'?'Reconstructed target':'Reconstructed phases';
   $('decoded').textContent=r.decoded;$('decoded').classList.toggle('mono',!note);
   $('reuse').hidden=!note;
   $('portable').hidden=!note;
   $('portable').href='/api/portable/'+r.id;
   $('portable').title='Plaintext raw or delta file for another device. The checksum cannot identify the sender.';
-  const names={raw:'Full UTF-8',cut:'Shared prefix and suffix',dict:'Compression with the stored note',zip:'Compression without the stored note',P2:'2-bit paired residue',P4:'4-bit parity and residue',P6:'Full phase labels'};
+  const names={lambda:'Λ sparse byte repair',raw:'Full UTF-8',cut:'Shared prefix and suffix',dict:'Compression with the stored note',zip:'Compression without the stored note',P2:'2-bit paired residue',P4:'4-bit parity and residue',P6:'Full phase labels'};
   $('codec').textContent=names[r.codec]||r.codec;
   fields.slice(0,6).forEach(f=>$(f).textContent=count(r[f]));
   const diff=r.baseline_submission_bytes-r.submission_bytes;
   $('saving').textContent=diff===0?'Same SETU size as raw baseline':count(Math.abs(diff))+' bytes '+(diff>0?'less':'more')+' than raw via SETU';
   $('comparisonHint').textContent='Raw uses '+(note?'UTF-8':'three bits per phase')+'. Body excludes padding. Packet is per receiver. SETU send includes encrypted submission overhead, excluding setup and replies, across '+recCount(r.receivers)+'.';
+  $('networkComparison').hidden=r.mode!=='lambda';
+  if(r.mode==='lambda'){
+    const network=r.network.methods;
+    $('networkRows').replaceChildren();
+    for(const [m,label] of [['lambda','Λ + fallback'],['raw','Raw'],['zip','zlib']]){
+      const values=network[m];
+      if(!['setup','exchange','total','fallbacks'].every(k=>Number.isSafeInteger(values[k])&&values[k]>=0)||values.total!==values.setup+values.exchange)throw Error('Inconsistent network measurements.');
+      const row=add($('networkRows'),'tr',null);
+      for(const value of [label,count(values.setup),count(values.exchange),count(values.total)])add(row,'td',value);
+    }
+    const best=Math.min(network.raw.total,network.zip.total), delta=best-network.lambda.total;
+    $('saving').textContent=count(Math.abs(delta))+' B '+(delta>=0?'saved vs':'extra vs')+' best full baseline';
+    $('networkSummary').textContent=network.lambda.fallbacks+' full fallback(s); '+(100*delta/best).toFixed(2)+'% total saving vs best full baseline.';
+    $('comparisonHint').textContent='Initial body and packet per receiver. SETU send counts all data submissions (including fallback), excluding replies and setup; below are complete measured HTTP body totals.';
+  }
   $('details').open=false;
   $('detailsTitle').textContent='Inspect receipts and IEL log · '+count(r.events)+' event'+(r.events===1?'':'s');
   const log=$('log');
@@ -532,6 +591,7 @@ $('transmit').addEventListener('submit',async e=>{
   const invalid=validateForm();
   if(invalid){$(invalid[0]).focus();tell($('status'),invalid[1],true);return}
   const data=mode==='note'?{mode,before:$('before').value,after:$('after').value}:
+    mode==='lambda'?{mode,after:$('lambdaTarget').value,caches:[$('lambdaCache1').value,$('lambdaCache2').value],budget:Number($('lambdaBudget').value)}:
     {mode,phases:$('phases').value,tolerance:Number($('tolerance').value)};
   lock(true);$('sendLabel').textContent='Sending…';
   tell($('status'),'Running SETU locally and recording the exchange in IEL…');
@@ -559,7 +619,8 @@ for(const key of Object.keys(modes)){
   tab.addEventListener('keydown',e=>{
     if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
     e.preventDefault();
-    const next=e.key==='Home'?'note':e.key==='End'?'phase':key==='note'?'phase':'note';
+    const keys=Object.keys(modes),i=keys.indexOf(key);
+    const next=e.key==='Home'?keys[0]:e.key==='End'?keys.at(-1):keys[(i+(e.key==='ArrowRight'?1:-1)+keys.length)%keys.length];
     switchMode(next);$(next+'Tab').focus();
   });
 }
@@ -571,7 +632,8 @@ $('exportPrior').addEventListener('click',()=>{
 $('refresh').addEventListener('click',historyList);
 $('restore').addEventListener('click',preset);
 $('editor').addEventListener('input',edited);
-preset();historyList();
+$('lambdaPreset').addEventListener('click',lambdaPreset);
+lambdaPreset();preset();historyList();
 </script>
 </body>
 </html>
