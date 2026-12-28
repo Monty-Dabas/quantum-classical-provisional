@@ -1,0 +1,440 @@
+{
+  "cases": [
+    {
+      "budget": 16,
+      "compressed_full_bytes_with_header_and_digest": 3140,
+      "conventional_two_k_syndrome_bytes": 104,
+      "label": "actual RTA codec source; synthetic cache errors",
+      "ordinary_full_bytes_with_header_and_digest": 7852,
+      "packet_bytes": 104,
+      "receivers": 16,
+      "records": [
+        {
+          "baselines": {
+            "literal": 7852,
+            "oracle_dictionary": 151,
+            "oracle_span": 76,
+            "oracle_sparse": 72,
+            "zlib": 3140
+          },
+          "changed_bytes": 0,
+          "recovered_bytes": 7812,
+          "sender_packet_bytes": 104
+        },
+        {
+          "baselines": {
+            "literal": 7852,
+            "oracle_dictionary": 155,
+            "oracle_span": 77,
+            "oracle_sparse": 75,
+            "zlib": 3140
+          },
+          "changed_bytes": 1,
+          "recovered_bytes": 7812,
+          "sender_packet_bytes": 104
+        },
+        {
+          "baselines": {
+            "literal": 7852,
+            "oracle_dictionary": 157,
+            "oracle_span": 983,
+            "oracle_sparse": 78,
+            "zlib": 3140
+          },
+          "changed_bytes": 2,
+          "recovered_bytes": 7812,
+          "sender_packet_bytes": 104
+        },
+        {
+          "baselines": {
+            "literal": 7852,
+            "oracle_dictionary": 164,
+            "oracle_span": 2633,
+            "oracle_sparse": 81,
+            "zlib": 3140
+          },
+          "changed_bytes": 3,
+          "recovered_bytes": 7812,
+          "sender_packet_bytes": 104
+        },
+        {
+          "baselines": {
+            "literal": 7852,
+            "oracle_dictionary": 167,
+            "oracle_span": 3737,
+            "oracle_sparse": 84,
+            "zlib": 3140
+          },
+          "changed_bytes": 4,
+          "recovered_bytes": 7812,
+          "sender_packet_bytes": 104
+        },
+        {
+          "baselines": {
+            "literal": 7852,
+            "oracle_dictionary": 169,
+            "oracle_span": 6032,
+            "oracle_sparse": 87,
+            "zlib": 3140
+          },
+          "changed_bytes": 5,
+          "recovered_bytes": 7812,
+          "sender_packet_bytes": 104
+        },
+        {
+          "baselines": {
+            "literal": 7852,
+            "oracle_dictionary": 173,
+            "oracle_span": 7037,
+            "oracle_sparse": 90,
+            "zlib": 3140
+          },
+          "changed_bytes": 6,
+          "recovered_bytes": 7812,
+          "sender_packet_bytes": 104
+        },
+        {
+          "baselines": {
+            "literal": 7852,
+            "oracle_dictionary": 175,
+            "oracle_span": 6518,
+            "oracle_sparse": 93,
+            "zlib": 3140
+          },
+          "changed_bytes": 7,
+          "recovered_bytes": 7812,
+          "sender_packet_bytes": 104
+        },
+        {
+          "baselines": {
+            "literal": 7852,
+            "oracle_dictionary": 181,
+            "oracle_span": 6273,
+            "oracle_sparse": 96,
+            "zlib": 3140
+          },
+          "changed_bytes": 8,
+          "recovered_bytes": 7812,
+          "sender_packet_bytes": 104
+        },
+        {
+          "baselines": {
+            "literal": 7852,
+            "oracle_dictionary": 184,
+            "oracle_span": 5785,
+            "oracle_sparse": 99,
+            "zlib": 3140
+          },
+          "changed_bytes": 9,
+          "recovered_bytes": 7812,
+          "sender_packet_bytes": 104
+        },
+        {
+          "baselines": {
+            "literal": 7852,
+            "oracle_dictionary": 182,
+            "oracle_span": 6438,
+            "oracle_sparse": 102,
+            "zlib": 3140
+          },
+          "changed_bytes": 10,
+          "recovered_bytes": 7812,
+          "sender_packet_bytes": 104
+        },
+        {
+          "baselines": {
+            "literal": 7852,
+            "oracle_dictionary": 184,
+            "oracle_span": 6808,
+            "oracle_sparse": 105,
+            "zlib": 3140
+          },
+          "changed_bytes": 11,
+          "recovered_bytes": 7812,
+          "sender_packet_bytes": 104
+        },
+        {
+          "baselines": {
+            "literal": 7852,
+            "oracle_dictionary": 191,
+            "oracle_span": 5693,
+            "oracle_sparse": 108,
+            "zlib": 3140
+          },
+          "changed_bytes": 12,
+          "recovered_bytes": 7812,
+          "sender_packet_bytes": 104
+        },
+        {
+          "baselines": {
+            "literal": 7852,
+            "oracle_dictionary": 196,
+            "oracle_span": 6755,
+            "oracle_sparse": 111,
+            "zlib": 3140
+          },
+          "changed_bytes": 13,
+          "recovered_bytes": 7812,
+          "sender_packet_bytes": 104
+        },
+        {
+          "baselines": {
+            "literal": 7852,
+            "oracle_dictionary": 206,
+            "oracle_span": 6884,
+            "oracle_sparse": 117,
+            "zlib": 3140
+          },
+          "changed_bytes": 15,
+          "recovered_bytes": 7812,
+          "sender_packet_bytes": 104
+        },
+        {
+          "baselines": {
+            "literal": 7852,
+            "oracle_dictionary": 207,
+            "oracle_span": 4984,
+            "oracle_sparse": 120,
+            "zlib": 3140
+          },
+          "changed_bytes": 16,
+          "recovered_bytes": 7812,
+          "sender_packet_bytes": 104
+        }
+      ],
+      "recovered": 16,
+      "same_packet_for_all": true,
+      "sender_packet_sha256": "d8c38b1db2afbd7ddc99c219f659c575b9e489a61151a752a5e517d9264aac8c",
+      "target_bytes": 7812,
+      "target_sha256": "52c4906762c33b0e66ffe0f235c9f60c1df0a812998b5c3935569433595b2d47",
+      "total_best_oracle_unicast_bytes": 1518,
+      "total_full_unicast_bytes": 125632,
+      "total_unicast_bytes": 1664,
+      "total_zlib_unicast_bytes": 50240
+    },
+    {
+      "budget": 16,
+      "compressed_full_bytes_with_header_and_digest": 32056,
+      "conventional_two_k_syndrome_bytes": 104,
+      "label": "seeded high-entropy block; synthetic cache errors",
+      "ordinary_full_bytes_with_header_and_digest": 32040,
+      "packet_bytes": 104,
+      "receivers": 16,
+      "records": [
+        {
+          "baselines": {
+            "literal": 32040,
+            "oracle_dictionary": 333,
+            "oracle_span": 76,
+            "oracle_sparse": 72,
+            "zlib": 32056
+          },
+          "changed_bytes": 0,
+          "recovered_bytes": 32000,
+          "sender_packet_bytes": 104
+        },
+        {
+          "baselines": {
+            "literal": 32040,
+            "oracle_dictionary": 338,
+            "oracle_span": 77,
+            "oracle_sparse": 75,
+            "zlib": 32056
+          },
+          "changed_bytes": 1,
+          "recovered_bytes": 32000,
+          "sender_packet_bytes": 104
+        },
+        {
+          "baselines": {
+            "literal": 32040,
+            "oracle_dictionary": 345,
+            "oracle_span": 8357,
+            "oracle_sparse": 78,
+            "zlib": 32056
+          },
+          "changed_bytes": 2,
+          "recovered_bytes": 32000,
+          "sender_packet_bytes": 104
+        },
+        {
+          "baselines": {
+            "literal": 32040,
+            "oracle_dictionary": 351,
+            "oracle_span": 13957,
+            "oracle_sparse": 81,
+            "zlib": 32056
+          },
+          "changed_bytes": 3,
+          "recovered_bytes": 32000,
+          "sender_packet_bytes": 104
+        },
+        {
+          "baselines": {
+            "literal": 32040,
+            "oracle_dictionary": 348,
+            "oracle_span": 31377,
+            "oracle_sparse": 84,
+            "zlib": 32056
+          },
+          "changed_bytes": 4,
+          "recovered_bytes": 32000,
+          "sender_packet_bytes": 104
+        },
+        {
+          "baselines": {
+            "literal": 32040,
+            "oracle_dictionary": 351,
+            "oracle_span": 23590,
+            "oracle_sparse": 87,
+            "zlib": 32056
+          },
+          "changed_bytes": 5,
+          "recovered_bytes": 32000,
+          "sender_packet_bytes": 104
+        },
+        {
+          "baselines": {
+            "literal": 32040,
+            "oracle_dictionary": 355,
+            "oracle_span": 21889,
+            "oracle_sparse": 90,
+            "zlib": 32056
+          },
+          "changed_bytes": 6,
+          "recovered_bytes": 32000,
+          "sender_packet_bytes": 104
+        },
+        {
+          "baselines": {
+            "literal": 32040,
+            "oracle_dictionary": 359,
+            "oracle_span": 15722,
+            "oracle_sparse": 93,
+            "zlib": 32056
+          },
+          "changed_bytes": 7,
+          "recovered_bytes": 32000,
+          "sender_packet_bytes": 104
+        },
+        {
+          "baselines": {
+            "literal": 32040,
+            "oracle_dictionary": 369,
+            "oracle_span": 21128,
+            "oracle_sparse": 96,
+            "zlib": 32056
+          },
+          "changed_bytes": 8,
+          "recovered_bytes": 32000,
+          "sender_packet_bytes": 104
+        },
+        {
+          "baselines": {
+            "literal": 32040,
+            "oracle_dictionary": 373,
+            "oracle_span": 27551,
+            "oracle_sparse": 99,
+            "zlib": 32056
+          },
+          "changed_bytes": 9,
+          "recovered_bytes": 32000,
+          "sender_packet_bytes": 104
+        },
+        {
+          "baselines": {
+            "literal": 32040,
+            "oracle_dictionary": 376,
+            "oracle_span": 25623,
+            "oracle_sparse": 102,
+            "zlib": 32056
+          },
+          "changed_bytes": 10,
+          "recovered_bytes": 32000,
+          "sender_packet_bytes": 104
+        },
+        {
+          "baselines": {
+            "literal": 32040,
+            "oracle_dictionary": 379,
+            "oracle_span": 31439,
+            "oracle_sparse": 105,
+            "zlib": 32056
+          },
+          "changed_bytes": 11,
+          "recovered_bytes": 32000,
+          "sender_packet_bytes": 104
+        },
+        {
+          "baselines": {
+            "literal": 32040,
+            "oracle_dictionary": 385,
+            "oracle_span": 30667,
+            "oracle_sparse": 108,
+            "zlib": 32056
+          },
+          "changed_bytes": 12,
+          "recovered_bytes": 32000,
+          "sender_packet_bytes": 104
+        },
+        {
+          "baselines": {
+            "literal": 32040,
+            "oracle_dictionary": 381,
+            "oracle_span": 23654,
+            "oracle_sparse": 111,
+            "zlib": 32056
+          },
+          "changed_bytes": 13,
+          "recovered_bytes": 32000,
+          "sender_packet_bytes": 104
+        },
+        {
+          "baselines": {
+            "literal": 32040,
+            "oracle_dictionary": 398,
+            "oracle_span": 30952,
+            "oracle_sparse": 117,
+            "zlib": 32056
+          },
+          "changed_bytes": 15,
+          "recovered_bytes": 32000,
+          "sender_packet_bytes": 104
+        },
+        {
+          "baselines": {
+            "literal": 32040,
+            "oracle_dictionary": 398,
+            "oracle_span": 28516,
+            "oracle_sparse": 120,
+            "zlib": 32056
+          },
+          "changed_bytes": 16,
+          "recovered_bytes": 32000,
+          "sender_packet_bytes": 104
+        }
+      ],
+      "recovered": 16,
+      "same_packet_for_all": true,
+      "sender_packet_sha256": "23cc6aa6e232a91be33a628db754aaf94c4c41fc2720cdf217f9463063767f87",
+      "target_bytes": 32000,
+      "target_sha256": "ffbd3472dae1b8b1f3c3eafe2e526959f02d1757061e22dc0ea5ec31c48d5601",
+      "total_best_oracle_unicast_bytes": 1518,
+      "total_full_unicast_bytes": 512640,
+      "total_unicast_bytes": 1664,
+      "total_zlib_unicast_bytes": 512896
+    }
+  ],
+  "decoder": "exact Hankel rank and Vandermonde solve",
+  "exhaustive_small_controls": 129,
+  "field": 65521,
+  "field_primality_trial_division": true,
+  "linear_rank_lower_bound_controls": 7,
+  "nested_prefix_controls": 5,
+  "rejection_controls": 14,
+  "scope": "Classical byte-cache repair, controlled errors; no network, hardware, sender authentication or AI truth guarantee. Conventional sparse-error syndrome equals the measurement budget.",
+  "seeded_random_controls": 29,
+  "signed_sum_blind_control": 1,
+  "status": "PASS_EXACT_LAMBDA_RETURN_RECONCILIATION",
+  "zlib_runtime": "1.4"
+}
