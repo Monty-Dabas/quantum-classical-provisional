@@ -8,7 +8,11 @@ The Relational Internet app lets you try these experiences today. Edit and send 
 
 ## Λ-return reconciliation — recover different stale copies with one target packet
 
-The standalone file-mode extension uses balanced Λ returns and exact Hankel rank to repair fixed-length byte caches with up to a declared number of substitutions, without giving the sender each cache. One 104-byte packet recovered all 16 controlled 32,000-byte caches (up to 16 errors); a real RTA codec file also recovered at 16 receivers. [Proof, CLI and honest baseline comparisons](LAMBDA_RECONCILE.md) · [Exact replay](LAMBDA_RECONCILE_CERTIFICATE.json). Standard classical syndrome coding ties the measurement budget. It is not yet integrated into the SETU GUI or a measured remote link.
+The standalone file-mode extension uses balanced Λ returns and exact Hankel rank to repair fixed-length byte caches with up to a declared number of substitutions, without giving the sender each cache. One 104-byte packet recovered all 16 controlled 32,000-byte caches (up to 16 errors); a real RTA codec file also recovered at 16 receivers. [Proof, CLI and honest baseline comparisons](LAMBDA_RECONCILE.md) · [Exact replay](LAMBDA_RECONCILE_CERTIFICATE.json). Standard classical syndrome coding ties the measurement budget. It is now integrated into the SETU transport and Relational Internet GUI, using disposable local endpoints; not a measured remote link.
+
+### Λ cache repair — actual SETU transport
+
+Select **Λ cache repair** to compare one cache-independent packet across two receivers with raw and zlib, through pinned SETU. Fallback, ACKs, pairing and HTTP request/response body bytes are counted. The 32 KB two-cache run measured **49.90% total savings vs zlib** (87.20% excluding pairing); one forced fallback still saved 20.69%. The compressible negative control lost 0.11%. [Measured method, exact certificates and replay commands](LAMBDA_SETU.md). No WAN, hardware, or arbitrary-data savings claim.
 
 ## Start the desktop app
 
