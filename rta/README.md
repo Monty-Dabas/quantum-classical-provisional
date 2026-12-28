@@ -6,6 +6,10 @@ The Relational Internet app lets you try these experiences today. Edit and send 
 
 [Exact proofs](PROOFS.md) · [Calculator certificate](certificate.json) · [Measured exchanges](measurements.json) · [Tests](../tests/test_rta.py) · [Integration controls](integration_suite.py)
 
+## Λ-return reconciliation — recover different stale copies with one target packet
+
+The standalone file-mode extension uses balanced Λ returns and exact Hankel rank to repair fixed-length byte caches with up to a declared number of substitutions, without giving the sender each cache. One 104-byte packet recovered all 16 controlled 32,000-byte caches (up to 16 errors); a real RTA codec file also recovered at 16 receivers. [Proof, CLI and honest baseline comparisons](LAMBDA_RECONCILE.md) · [Exact replay](LAMBDA_RECONCILE_CERTIFICATE.json). Standard classical syndrome coding ties the measurement budget. It is not yet integrated into the SETU GUI or a measured remote link.
+
 ## Start the desktop app
 
 Run from the repository root in a checkout containing this directory. Use Python 3.12, Node.js 24.8 or later in the 24 series, and npm. The first setup downloads pinned files and npm dependencies. The SETU sessions and phase calculator run on the same computer. Offline note files can be carried to a separate device and reconstructed there with the browser receiver. No accounts, cloud backend or quantum hardware are required.
