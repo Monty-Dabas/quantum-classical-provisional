@@ -44,7 +44,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(403,{"error":"Use the local application form."})
             require(self.headers.get_content_type()=="application/json","Expected JSON")
             size = int(self.headers.get("Content-Length","0"))
-            require(0<size<=400000,"Invalid request size")
+            require(0<size<=(2000000 if self.path == "/api/proof/verify" else 400000),"Invalid request size")
             request = loads(self.rfile.read(size))
             if self.path == "/api/send":
                 return self.reply(200,ledger.run(request))
