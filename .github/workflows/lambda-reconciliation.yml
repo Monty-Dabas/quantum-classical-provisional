@@ -32,8 +32,6 @@ jobs:
   transport:
     runs-on: ubuntu-latest
     timeout-minutes: 12
-    env:
-      RTA_HOME: ${{ runner.temp }}/rta-lambda
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -44,6 +42,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '24.24.0'
+      - name: Initialize transport environment
+        run: echo "RTA_HOME=$RUNNER_TEMP/rta-lambda" >> "$GITHUB_ENV"
       - run: python -m pip install numpy==2.3.5
       - run: python -B -m rta setup
       - run: python -B -m rta.lambda_network_benchmark rta/lambda_network_certs --verify
