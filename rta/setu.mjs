@@ -26,7 +26,7 @@ function storage() {
   };
 }
 
-function verify(evidence, text) {
+function verify(evidence, text, chain=new SecurityEventChain()) {
   const {steps,receipt,submission_bytes} = evidence;
   assert.ok(Number.isSafeInteger(submission_bytes) && submission_bytes>0);
   assert.equal(steps[4],anchor('text',text));
@@ -35,7 +35,6 @@ function verify(evidence, text) {
   assert.deepEqual(receipt.closedObligations,
     ['NULL','RECEIVED','INTENDED_RECIPIENT','FRESH','VALID_KEY_EPOCH','DECRYPTABLE','PATH_RECOGNIZED','COMMITTED']);
   assert.equal(receipt.rejectionReason,undefined);
-  const chain = new SecurityEventChain();
   chain.appendCert(receipt);
   assert.equal(chain.verifyChain(),null);
 }
@@ -55,20 +54,24 @@ async function pair(api) {
   await a.confirm(id,left,right,code);
   await b.confirm(id,right,left,code);
   const pairing=pairingAnchor((await api.getSession(id)).answer);
+  const seen = new Set();
+  const chains=[new SecurityEventChain(),new SecurityEventChain()];
   return async (text,reverse=false)=>{
     const [src,dst,sender,recipient]=reverse?[b,a,right,left]:[a,b,left,right];
     await src.send(id,sender,recipient,text);
     const inbox=(await api.pollMessages(id,recipient,0)).messages;
-    assert.equal(inbox.length,1);
-    const opened=await dst.receive(id,recipient,sender,inbox);
+    const fresh=inbox.filter(record=>!seen.has(record.id));
+    assert.equal(fresh.length,1);
+    const opened=await dst.receive(id,recipient,sender,fresh);
+    seen.add(fresh[0].id);
     assert.equal(opened.length,1);
     const {record,receipt,text:delivered}=opened[0];
     assert.equal(delivered,text);
-    assert.deepEqual(await dst.receive(id,recipient,sender,inbox),[]);
+    assert.deepEqual(await dst.receive(id,recipient,sender,fresh),[]);
     const header={dh:record.ratchetPub,n:record.msgN,pn:record.pn};
     const steps=messageSteps({pairing,sender,recipient,counter:record.counter,header},delivered);
     const evidence={steps,receipt,submission_bytes:posted.shift()};
-    verify(evidence,delivered);
+    verify(evidence,delivered,chains[Number(reverse)]);
     return {delivered,evidence};
   };
 }
@@ -107,7 +110,75 @@ async function run() {
   }
 }
 
-if (input.action === 'verify') {
+// Count actual HTTP bodies at the pinned client's fetch boundary, not a formula
+// for ciphertext. The loopback relay sends uncompressed JSON responses.
+async function lambdaRun() {
+  const server=createTestRelay();
+  server.listen(0,'127.0.0.1');
+  await once(server,'listening');
+  const base='http://127.0.0.1:'+server.address().port+'/api';
+  const realFetch=globalThis.fetch;
+  let observations=[];
+  globalThis.fetch=async (url,init={})=>{
+    assert.ok(String(url).startsWith(base+'/'));
+    const path=new URL(url).pathname;
+    const route=path==='/api/messages'?'send':path.startsWith('/api/messages/poll/')?'poll':'session';
+    assert.ok(route!=='session'||path.startsWith('/api/sessions/'));
+    const response=await realFetch(url,init);
+    assert.equal(response.headers.get('content-encoding'),null);
+    observations.push({route,method:init.method??'GET',request:Buffer.byteLength(init.body??''),
+      response:(await response.clone().arrayBuffer()).byteLength,status:response.status});
+    return response;
+  };
+  const drain=()=>{const output=observations;observations=[];return output;};
+  const receiver=(packet,cache)=>JSON.parse(execFileSync(process.argv[2],['-B','-m','rta.lambda_worker'],{
+    cwd:fileURLToPath(new URL('../',import.meta.url)),input:JSON.stringify({packet,cache,id:input.id}),
+    timeout:45000,encoding:'utf8',maxBuffer:2000000}));
+  try {
+    const api=mobileApi(base), rows=[];
+    for(const cache of input.caches){
+      const row={};
+      for(const method of ['lambda','raw','zip']){
+        const channel=await pair(api), setup=drain(), messages=[];
+        const exchange=async(kind,text,reverse=false)=>{
+          const opened=await channel(text,reverse);
+          messages.push({kind,evidence:opened.evidence,http:drain()});
+          return opened.delivered;
+        };
+        let reply=receiver(await exchange('data',input.packets[method]),cache);
+        if(reply.digest===null){
+          assert.equal(method,'lambda');
+          assert.equal(await exchange('nack',reply.ack,true),'NACK1:'+input.id+':NEED_FULL');
+          reply=receiver(await exchange('fallback',input.packets[input.fallback]),cache);
+        }
+        assert.ok(reply.digest);
+        assert.equal(await exchange('ack',reply.ack,true),'ACK1:'+input.id+':'+reply.digest);
+        row[method]={setup,messages};
+      }
+      rows.push(row);
+    }
+    return rows;
+  } finally {
+    globalThis.fetch=realFetch;
+    server.closeAllConnections();
+    await new Promise(done=>server.close(done));
+  }
+}
+
+if(input.action==='lambda-send'){
+  process.stdout.write(JSON.stringify(await lambdaRun()));
+}else if(input.action==='lambda-verify'){
+  assert.equal(input.rows.length,input.texts.length);
+  for(const [i,row] of input.rows.entries()){
+    for(const method of ['lambda','raw','zip']){
+      const messages=row[method].messages, texts=input.texts[i][method];
+      assert.equal(messages.length,texts.length);
+      const chains=[new SecurityEventChain(),new SecurityEventChain()];
+      for(const [j,msg] of messages.entries())verify(msg.evidence,texts[j],chains[j%2]);
+    }
+  }
+  process.stdout.write('true');
+}else if (input.action === 'verify') {
   for (const row of input.rows) {
     verify(row.primary,input.packet);
     verify(row.reply,row.ack);
