@@ -1,0 +1,35 @@
+name: Adaptive Bell memory replay
+on:
+  pull_request:
+    paths:
+      - 'native_relational_qc/adaptive_bell_memory.py'
+      - 'native_relational_qc/test_adaptive_bell_memory.py'
+      - 'native_relational_qc/adaptive_bell_memory_certificate.json'
+      - 'native_relational_qc/bell_memory.py'
+      - 'native_relational_qc/stabilizer.py'
+      - 'native_relational_qc/pauli_engine.py'
+      - 'native_relational_qc/compact.py'
+      - 'native_relational_qc/exact.py'
+      - 'native_relational_qc/large_register.py'
+      - '.github/workflows/adaptive-bell-memory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - run: |
+          python -B -c 'from native_relational_qc.bell_memory import verify; verify()'
+          python -B -m unittest native_relational_qc.test_adaptive_bell_memory
+          python -OB -m unittest native_relational_qc.test_adaptive_bell_memory
+          python -B -m native_relational_qc.adaptive_bell_memory >/tmp/bell-normal.json
+          python -OB -m native_relational_qc.adaptive_bell_memory >/tmp/bell-optimized.json
+          cmp /tmp/bell-normal.json /tmp/bell-optimized.json
+          cmp /tmp/bell-normal.json native_relational_qc/adaptive_bell_memory_certificate.json
