@@ -1,0 +1,780 @@
+{
+  "cases": 22,
+  "records": [
+    {
+      "count": 0,
+      "fixed": {
+        "fallback": false,
+        "total_bytes": 105
+      },
+      "fixture": "seeded",
+      "staged": {
+        "attempts": 0,
+        "depth": 0,
+        "fallback": false,
+        "frames": [],
+        "receiver_bytes": 1,
+        "sender_bytes": 40,
+        "total_bytes": 41
+      }
+    },
+    {
+      "count": 1,
+      "fixed": {
+        "fallback": false,
+        "total_bytes": 105
+      },
+      "fixture": "seeded",
+      "staged": {
+        "attempts": 1,
+        "depth": 1,
+        "fallback": false,
+        "frames": [
+          {
+            "bytes": 6,
+            "end": 1,
+            "start": 0
+          }
+        ],
+        "receiver_bytes": 2,
+        "sender_bytes": 46,
+        "total_bytes": 48
+      }
+    },
+    {
+      "count": 2,
+      "fixed": {
+        "fallback": false,
+        "total_bytes": 105
+      },
+      "fixture": "seeded",
+      "staged": {
+        "attempts": 2,
+        "depth": 2,
+        "fallback": false,
+        "frames": [
+          {
+            "bytes": 6,
+            "end": 1,
+            "start": 0
+          },
+          {
+            "bytes": 6,
+            "end": 2,
+            "start": 1
+          }
+        ],
+        "receiver_bytes": 3,
+        "sender_bytes": 52,
+        "total_bytes": 55
+      }
+    },
+    {
+      "count": 3,
+      "fixed": {
+        "fallback": false,
+        "total_bytes": 105
+      },
+      "fixture": "seeded",
+      "staged": {
+        "attempts": 3,
+        "depth": 4,
+        "fallback": false,
+        "frames": [
+          {
+            "bytes": 6,
+            "end": 1,
+            "start": 0
+          },
+          {
+            "bytes": 6,
+            "end": 2,
+            "start": 1
+          },
+          {
+            "bytes": 10,
+            "end": 4,
+            "start": 2
+          }
+        ],
+        "receiver_bytes": 4,
+        "sender_bytes": 62,
+        "total_bytes": 66
+      }
+    },
+    {
+      "count": 4,
+      "fixed": {
+        "fallback": false,
+        "total_bytes": 105
+      },
+      "fixture": "seeded",
+      "staged": {
+        "attempts": 3,
+        "depth": 4,
+        "fallback": false,
+        "frames": [
+          {
+            "bytes": 6,
+            "end": 1,
+            "start": 0
+          },
+          {
+            "bytes": 6,
+            "end": 2,
+            "start": 1
+          },
+          {
+            "bytes": 10,
+            "end": 4,
+            "start": 2
+          }
+        ],
+        "receiver_bytes": 4,
+        "sender_bytes": 62,
+        "total_bytes": 66
+      }
+    },
+    {
+      "count": 5,
+      "fixed": {
+        "fallback": false,
+        "total_bytes": 105
+      },
+      "fixture": "seeded",
+      "staged": {
+        "attempts": 4,
+        "depth": 8,
+        "fallback": false,
+        "frames": [
+          {
+            "bytes": 6,
+            "end": 1,
+            "start": 0
+          },
+          {
+            "bytes": 6,
+            "end": 2,
+            "start": 1
+          },
+          {
+            "bytes": 10,
+            "end": 4,
+            "start": 2
+          },
+          {
+            "bytes": 18,
+            "end": 8,
+            "start": 4
+          }
+        ],
+        "receiver_bytes": 5,
+        "sender_bytes": 80,
+        "total_bytes": 85
+      }
+    },
+    {
+      "count": 8,
+      "fixed": {
+        "fallback": false,
+        "total_bytes": 105
+      },
+      "fixture": "seeded",
+      "staged": {
+        "attempts": 4,
+        "depth": 8,
+        "fallback": false,
+        "frames": [
+          {
+            "bytes": 6,
+            "end": 1,
+            "start": 0
+          },
+          {
+            "bytes": 6,
+            "end": 2,
+            "start": 1
+          },
+          {
+            "bytes": 10,
+            "end": 4,
+            "start": 2
+          },
+          {
+            "bytes": 18,
+            "end": 8,
+            "start": 4
+          }
+        ],
+        "receiver_bytes": 5,
+        "sender_bytes": 80,
+        "total_bytes": 85
+      }
+    },
+    {
+      "count": 10,
+      "fixed": {
+        "fallback": false,
+        "total_bytes": 105
+      },
+      "fixture": "seeded",
+      "staged": {
+        "attempts": 5,
+        "depth": 16,
+        "fallback": false,
+        "frames": [
+          {
+            "bytes": 6,
+            "end": 1,
+            "start": 0
+          },
+          {
+            "bytes": 6,
+            "end": 2,
+            "start": 1
+          },
+          {
+            "bytes": 10,
+            "end": 4,
+            "start": 2
+          },
+          {
+            "bytes": 18,
+            "end": 8,
+            "start": 4
+          },
+          {
+            "bytes": 34,
+            "end": 16,
+            "start": 8
+          }
+        ],
+        "receiver_bytes": 6,
+        "sender_bytes": 114,
+        "total_bytes": 120
+      }
+    },
+    {
+      "count": 16,
+      "fixed": {
+        "fallback": false,
+        "total_bytes": 105
+      },
+      "fixture": "seeded",
+      "staged": {
+        "attempts": 5,
+        "depth": 16,
+        "fallback": false,
+        "frames": [
+          {
+            "bytes": 6,
+            "end": 1,
+            "start": 0
+          },
+          {
+            "bytes": 6,
+            "end": 2,
+            "start": 1
+          },
+          {
+            "bytes": 10,
+            "end": 4,
+            "start": 2
+          },
+          {
+            "bytes": 18,
+            "end": 8,
+            "start": 4
+          },
+          {
+            "bytes": 34,
+            "end": 16,
+            "start": 8
+          }
+        ],
+        "receiver_bytes": 6,
+        "sender_bytes": 114,
+        "total_bytes": 120
+      }
+    },
+    {
+      "count": 17,
+      "fixed": {
+        "fallback": true,
+        "total_bytes": 2156
+      },
+      "fixture": "seeded",
+      "staged": {
+        "attempts": 5,
+        "depth": 16,
+        "fallback": true,
+        "frames": [
+          {
+            "bytes": 6,
+            "end": 1,
+            "start": 0
+          },
+          {
+            "bytes": 6,
+            "end": 2,
+            "start": 1
+          },
+          {
+            "bytes": 10,
+            "end": 4,
+            "start": 2
+          },
+          {
+            "bytes": 18,
+            "end": 8,
+            "start": 4
+          },
+          {
+            "bytes": 34,
+            "end": 16,
+            "start": 8
+          }
+        ],
+        "receiver_bytes": 7,
+        "sender_bytes": 2164,
+        "total_bytes": 2171
+      }
+    },
+    {
+      "count": 40,
+      "fixed": {
+        "fallback": true,
+        "total_bytes": 2156
+      },
+      "fixture": "seeded",
+      "staged": {
+        "attempts": 5,
+        "depth": 16,
+        "fallback": true,
+        "frames": [
+          {
+            "bytes": 6,
+            "end": 1,
+            "start": 0
+          },
+          {
+            "bytes": 6,
+            "end": 2,
+            "start": 1
+          },
+          {
+            "bytes": 10,
+            "end": 4,
+            "start": 2
+          },
+          {
+            "bytes": 18,
+            "end": 8,
+            "start": 4
+          },
+          {
+            "bytes": 34,
+            "end": 16,
+            "start": 8
+          }
+        ],
+        "receiver_bytes": 7,
+        "sender_bytes": 2164,
+        "total_bytes": 2171
+      }
+    },
+    {
+      "count": 0,
+      "fixed": {
+        "fallback": false,
+        "total_bytes": 105
+      },
+      "fixture": "actual-rta-codec",
+      "staged": {
+        "attempts": 0,
+        "depth": 0,
+        "fallback": false,
+        "frames": [],
+        "receiver_bytes": 1,
+        "sender_bytes": 40,
+        "total_bytes": 41
+      }
+    },
+    {
+      "count": 1,
+      "fixed": {
+        "fallback": false,
+        "total_bytes": 105
+      },
+      "fixture": "actual-rta-codec",
+      "staged": {
+        "attempts": 1,
+        "depth": 1,
+        "fallback": false,
+        "frames": [
+          {
+            "bytes": 6,
+            "end": 1,
+            "start": 0
+          }
+        ],
+        "receiver_bytes": 2,
+        "sender_bytes": 46,
+        "total_bytes": 48
+      }
+    },
+    {
+      "count": 2,
+      "fixed": {
+        "fallback": false,
+        "total_bytes": 105
+      },
+      "fixture": "actual-rta-codec",
+      "staged": {
+        "attempts": 2,
+        "depth": 2,
+        "fallback": false,
+        "frames": [
+          {
+            "bytes": 6,
+            "end": 1,
+            "start": 0
+          },
+          {
+            "bytes": 6,
+            "end": 2,
+            "start": 1
+          }
+        ],
+        "receiver_bytes": 3,
+        "sender_bytes": 52,
+        "total_bytes": 55
+      }
+    },
+    {
+      "count": 3,
+      "fixed": {
+        "fallback": false,
+        "total_bytes": 105
+      },
+      "fixture": "actual-rta-codec",
+      "staged": {
+        "attempts": 3,
+        "depth": 4,
+        "fallback": false,
+        "frames": [
+          {
+            "bytes": 6,
+            "end": 1,
+            "start": 0
+          },
+          {
+            "bytes": 6,
+            "end": 2,
+            "start": 1
+          },
+          {
+            "bytes": 10,
+            "end": 4,
+            "start": 2
+          }
+        ],
+        "receiver_bytes": 4,
+        "sender_bytes": 62,
+        "total_bytes": 66
+      }
+    },
+    {
+      "count": 4,
+      "fixed": {
+        "fallback": false,
+        "total_bytes": 105
+      },
+      "fixture": "actual-rta-codec",
+      "staged": {
+        "attempts": 3,
+        "depth": 4,
+        "fallback": false,
+        "frames": [
+          {
+            "bytes": 6,
+            "end": 1,
+            "start": 0
+          },
+          {
+            "bytes": 6,
+            "end": 2,
+            "start": 1
+          },
+          {
+            "bytes": 10,
+            "end": 4,
+            "start": 2
+          }
+        ],
+        "receiver_bytes": 4,
+        "sender_bytes": 62,
+        "total_bytes": 66
+      }
+    },
+    {
+      "count": 5,
+      "fixed": {
+        "fallback": false,
+        "total_bytes": 105
+      },
+      "fixture": "actual-rta-codec",
+      "staged": {
+        "attempts": 4,
+        "depth": 8,
+        "fallback": false,
+        "frames": [
+          {
+            "bytes": 6,
+            "end": 1,
+            "start": 0
+          },
+          {
+            "bytes": 6,
+            "end": 2,
+            "start": 1
+          },
+          {
+            "bytes": 10,
+            "end": 4,
+            "start": 2
+          },
+          {
+            "bytes": 18,
+            "end": 8,
+            "start": 4
+          }
+        ],
+        "receiver_bytes": 5,
+        "sender_bytes": 80,
+        "total_bytes": 85
+      }
+    },
+    {
+      "count": 8,
+      "fixed": {
+        "fallback": false,
+        "total_bytes": 105
+      },
+      "fixture": "actual-rta-codec",
+      "staged": {
+        "attempts": 4,
+        "depth": 8,
+        "fallback": false,
+        "frames": [
+          {
+            "bytes": 6,
+            "end": 1,
+            "start": 0
+          },
+          {
+            "bytes": 6,
+            "end": 2,
+            "start": 1
+          },
+          {
+            "bytes": 10,
+            "end": 4,
+            "start": 2
+          },
+          {
+            "bytes": 18,
+            "end": 8,
+            "start": 4
+          }
+        ],
+        "receiver_bytes": 5,
+        "sender_bytes": 80,
+        "total_bytes": 85
+      }
+    },
+    {
+      "count": 10,
+      "fixed": {
+        "fallback": false,
+        "total_bytes": 105
+      },
+      "fixture": "actual-rta-codec",
+      "staged": {
+        "attempts": 5,
+        "depth": 16,
+        "fallback": false,
+        "frames": [
+          {
+            "bytes": 6,
+            "end": 1,
+            "start": 0
+          },
+          {
+            "bytes": 6,
+            "end": 2,
+            "start": 1
+          },
+          {
+            "bytes": 10,
+            "end": 4,
+            "start": 2
+          },
+          {
+            "bytes": 18,
+            "end": 8,
+            "start": 4
+          },
+          {
+            "bytes": 34,
+            "end": 16,
+            "start": 8
+          }
+        ],
+        "receiver_bytes": 6,
+        "sender_bytes": 114,
+        "total_bytes": 120
+      }
+    },
+    {
+      "count": 16,
+      "fixed": {
+        "fallback": false,
+        "total_bytes": 105
+      },
+      "fixture": "actual-rta-codec",
+      "staged": {
+        "attempts": 5,
+        "depth": 16,
+        "fallback": false,
+        "frames": [
+          {
+            "bytes": 6,
+            "end": 1,
+            "start": 0
+          },
+          {
+            "bytes": 6,
+            "end": 2,
+            "start": 1
+          },
+          {
+            "bytes": 10,
+            "end": 4,
+            "start": 2
+          },
+          {
+            "bytes": 18,
+            "end": 8,
+            "start": 4
+          },
+          {
+            "bytes": 34,
+            "end": 16,
+            "start": 8
+          }
+        ],
+        "receiver_bytes": 6,
+        "sender_bytes": 114,
+        "total_bytes": 120
+      }
+    },
+    {
+      "count": 17,
+      "fixed": {
+        "fallback": true,
+        "total_bytes": 7920
+      },
+      "fixture": "actual-rta-codec",
+      "staged": {
+        "attempts": 5,
+        "depth": 16,
+        "fallback": true,
+        "frames": [
+          {
+            "bytes": 6,
+            "end": 1,
+            "start": 0
+          },
+          {
+            "bytes": 6,
+            "end": 2,
+            "start": 1
+          },
+          {
+            "bytes": 10,
+            "end": 4,
+            "start": 2
+          },
+          {
+            "bytes": 18,
+            "end": 8,
+            "start": 4
+          },
+          {
+            "bytes": 34,
+            "end": 16,
+            "start": 8
+          }
+        ],
+        "receiver_bytes": 7,
+        "sender_bytes": 7928,
+        "total_bytes": 7935
+      }
+    },
+    {
+      "count": 40,
+      "fixed": {
+        "fallback": true,
+        "total_bytes": 7920
+      },
+      "fixture": "actual-rta-codec",
+      "staged": {
+        "attempts": 5,
+        "depth": 16,
+        "fallback": true,
+        "frames": [
+          {
+            "bytes": 6,
+            "end": 1,
+            "start": 0
+          },
+          {
+            "bytes": 6,
+            "end": 2,
+            "start": 1
+          },
+          {
+            "bytes": 10,
+            "end": 4,
+            "start": 2
+          },
+          {
+            "bytes": 18,
+            "end": 8,
+            "start": 4
+          },
+          {
+            "bytes": 34,
+            "end": 16,
+            "start": 8
+          }
+        ],
+        "receiver_bytes": 7,
+        "sender_bytes": 7928,
+        "total_bytes": 7935
+      }
+    }
+  ],
+  "schema": "rta-adaptive-reconcile/1",
+  "source_sha256": {
+    "actual-rta-codec": "52c4906762c33b0e66ffe0f235c9f60c1df0a812998b5c3935569433595b2d47",
+    "seeded": "d72a756f407b3e26ad3e871c3a139ca466628e548bbd6900b1e28633d5d100b4"
+  },
+  "totals": {
+    "fixed": 22042,
+    "staged": 21584,
+    "staged_fewer": 14,
+    "staged_more": 8
+  }
+}

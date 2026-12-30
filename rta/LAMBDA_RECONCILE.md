@@ -2,6 +2,9 @@
 
 **29 December 2026. Executable classical control-plane extension to Relational Internet.**
 
+**[30 December adaptive extension](ADAPTIVE_RECONCILE.md):** exact staged local transcript reuses complementary returns and requests deeper moments only if required. All 22 synthetic cache cases reconstruct or fall back exactly; 21,584 vs 22,042 modeled two-way application bytes (14 cases fewer, eight more). Matched conventional staged syndrome coding ties. No live network or authenticated SETU deployment.
+
+
 A receiver with a sparse damaged or stale copy can recover the exact common
 target from a fixed-size set of balanced reciprocal returns. The sender does
 not need to know any receiver's old bytes or the positions of its errors.

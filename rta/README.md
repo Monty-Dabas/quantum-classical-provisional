@@ -6,6 +6,8 @@ The Relational Internet app lets you try these experiences today. Edit and send 
 
 [Exact proofs](PROOFS.md) · [Calculator certificate](certificate.json) · [Measured exchanges](measurements.json) · [Tests](../tests/test_rta.py) · [Integration controls](integration_suite.py)
 
+**[30 December — adaptive reconciliation](ADAPTIVE_RECONCILE.md).** The offline staged adapter retains the previously received moment prefix, asks only for deeper observations if needed, and uses trusted-digest-checked literal fallback. Across 22 synthetic cache transfers, 21,584 vs 22,042 modeled two-way application bytes; 14 lower, eight higher. Matched staged conventional syndrome coding ties. Not a live SETU deployment.
+
 ## Λ-return reconciliation — recover different stale copies with one target packet
 
 The standalone file-mode extension uses balanced Λ returns and exact Hankel rank to repair fixed-length byte caches with up to a declared number of substitutions, without giving the sender each cache. One 104-byte packet recovered all 16 controlled 32,000-byte caches (up to 16 errors); a real RTA codec file also recovered at 16 receivers. [Proof, CLI and honest baseline comparisons](LAMBDA_RECONCILE.md) · [Exact replay](LAMBDA_RECONCILE_CERTIFICATE.json). Standard classical syndrome coding ties the measurement budget. It is now integrated into the SETU transport and Relational Internet GUI, using disposable local endpoints; not a measured remote link.
