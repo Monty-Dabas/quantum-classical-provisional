@@ -62,6 +62,9 @@ python3.12 native_relational_qc/relational_quantum_calculator.py --verify native
 <!-- RELATIONAL_QUANTUM_OBSERVER:END -->
 
 <!-- latest-research-navigation:start -->
+
+**[30 December — adaptive Bell correlation memory](native_relational_qc/ADAPTIVE_BELL_MEMORY.md).** Actual ideal H/S Clifford source: 511/511 initial probe banks match conventional exact word closure; 3,240 native future expectations checked. ZZ requires two additional retained correlation coordinates for all admitted future responses but separates only 6/24 preparations; XX and ZZ expand to six coordinates and separate all 24. First-moment H return can hide a second-moment defect of 1. [Exact certificate](native_relational_qc/adaptive_bell_memory_certificate.json). No new hardware shots or quantum speed advantage.
+
 **20 December 2026 — [latest verified and falsifiable research results](https://github.com/Parveen117/Recognition-Kernel-Framework/blob/main/LATEST_VERIFIED_RESULTS.md) (start here):**
 
 - **Relational Intelligence / model adequacy:** independent confirmation reduced false admissions from **3,623 to 1** in 4,096 materially off-model simulated quantum trials; matched conventional validation also admitted one, with extra measurements and lower coverage. [Exact counterexample, experiment and Python replay](https://github.com/Parveen117/Recognition-Kernel-Framework/blob/6ef0bd9f2194867ad6c889739f1003a62233f003/applications/external_benchmarks/MODEL_ADEQUACY.md).
