@@ -1,0 +1,7 @@
+# Circular recognition: RTA reconciliation outcomes
+
+31 December 2026. [Merged CRD-1–8 proof](https://github.com/Monty-Dabas/Publications/blob/c9376d30b746a7bf41708a9fd61fd8297b2776f2/papers/emk-recognition-geometry/CIRCULAR_RECOGNITION_DYNAMICS.md). The relative additive lattice for k category counts has visible total row (1,...,1) and omitted identity rows. Its relative rank is k−1; the first k−1 counts and total determine the last. A conventional omit-last codec ties byte-for-byte. The rank concerns unrestricted additive-coordinate decoding, not optimal bounded arbitrary bit encodings. Codebook, total, epoch and authentication must already be shared and preserved. Any missing metadata, processing, or transport overhead must be counted separately. Full logs remain necessary; equal aggregate counts can conceal different order.
+
+Counts of exact-repair and fallback outcomes in 22 existing synthetic transcript records. This is an additional telemetry checkpoint, not retransmission, packet reconstruction or a measured end-to-end byte saving.
+
+The input is the existing frozen `rta/ADAPTIVE_RECONCILE_CERTIFICATE.json`; the output certificate pins its SHA-256. Exact normal and optimized replay: `python -B rta/crd_checkpoint/replay.py` and `python -OB rta/crd_checkpoint/replay.py`. Synthetic evidence/conditional cost only. No new foundational assumptions or real energy, throughput, security or deployment claim. The portable codec is the same additive implementation used in the Recognition Operations extension; no automatic release or data deletion.

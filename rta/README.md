@@ -89,3 +89,6 @@ python -B -m rta replay proof.json --head YOUR_SEPARATELY_RETAINED_HEAD
 ~~~
 
 A phase request is `{"mode":"phase","phases":"17062435","tolerance":14}`. Use 2–128 digits in pairs and integer tolerance 0–100. Each note is limited to 32,000 UTF-8 bytes. The benchmark writes to a temporary history and prints the measurements. The mathematical replay compares all 14,112 unordered pair checks at seven algebraic boundaries with the frozen certificate. The integration suite exercises real local delivery, duplicate rejection, tampered records, incorrect external heads, malformed origins and a fresh internally valid journal over an incorrect result.
+
+
+**[31 December — Circular recognition checkpoint pilot](crd_checkpoint/README.md).** Exact relative additive checkpoints of declared categories, matched conventional omit-last comparison, negative controls and certificate. Counts of exact-repair and fallback outcomes in 22 existing synthetic transcript records. This is an additional telemetry checkpoint, not retransmission, packet reconstruction or a measured end-to-end byte saving. No physical energy saving claimed.

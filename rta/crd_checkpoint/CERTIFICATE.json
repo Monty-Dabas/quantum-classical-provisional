@@ -1,0 +1,21 @@
+{
+  "category_order": [
+    "repair",
+    "fallback"
+  ],
+  "chronology_reconstructible": false,
+  "counts": [
+    18,
+    4
+  ],
+  "matched_conventional_bytes": 8,
+  "physical_joules_measured": false,
+  "raw_payload_bytes": 16,
+  "relative_payload_bytes": 8,
+  "relative_rank": 1,
+  "release_authorized": false,
+  "schema": "crd-domain-checkpoint/1",
+  "shared_metadata_excluded": true,
+  "source_sha256": "5dd560a7e92fdc740171dc10e68770b4453f2b320d93a0ab553ba91fb950b1fc",
+  "total": 22
+}
