@@ -1,5 +1,7 @@
 # Relational Internet
 
+**31 December — [RSE v0.2 modular reconciliation telemetry](crd_checkpoint/MODULAR_GRID.md).** Exact indexed numerical replay of 22 frozen repair-comparison byte differences, rank 22 and 23 occupied bins; matched direct ties, known-position synthetic repair control and identity negative control. No new wire savings or live protocol changes.
+
 **Imagine an Internet where the information you already possess helps you communicate, and a result can travel with evidence you can check.** A teacher can distribute a small update to a shared lesson. A colleague can recover a changed note using an earlier copy. AI and public-service calculations can show which evidence supports a number and which reading is still missing.
 
 The Relational Internet app lets you try these experiences today. Edit and send a note through local SETU clients, carry an offline revision to another device, explore simulated quantum-phase transport, and verify claims and receipts through Covariant IEL. The vision is trustworthy, resource-aware communication, including communities with intermittent connectivity. Network-wide savings, real quantum links and independent source authentication require separate evidence.

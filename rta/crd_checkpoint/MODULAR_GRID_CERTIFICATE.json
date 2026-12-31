@@ -1,0 +1,32 @@
+{
+  "cases": 22,
+  "grid": [
+    11,
+    12
+  ],
+  "identity_invisible": true,
+  "limits": "Numerical replay only; no change to wire protocol, repair authentication, real transport or physical joules.",
+  "live_network_tested": false,
+  "matched_direct_values": 22,
+  "metric_energy_upper": "14595240",
+  "minimum_channels": 22,
+  "new_wire_bytes_saved": 0,
+  "rank": 22,
+  "raw_grid_bins": 23,
+  "signed_total_bytes_from_frozen_records": "-458",
+  "source_sha256": "5dd560a7e92fdc740171dc10e68770b4453f2b320d93a0ab553ba91fb950b1fc",
+  "status": "PASS",
+  "synthetic_known_positions": {
+    "grid": [
+      4,
+      5
+    ],
+    "positions": [
+      0,
+      5,
+      17,
+      30
+    ],
+    "rank": 4
+  }
+}
