@@ -1,0 +1,21 @@
+name: Incremental Laurent recognition
+on: [pull_request, push]
+permissions:
+  contents: read
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -B -m rta.incremental_moments_replay > normal.json
+          python -OB -m rta.incremental_moments_replay > optimized.json
+          cmp normal.json optimized.json
+          cat normal.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ltr-incremental-certificate
+          path: normal.json
