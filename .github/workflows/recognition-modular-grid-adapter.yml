@@ -1,0 +1,29 @@
+name: Recognition modular grid adapter
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Monty-Dabas/Recognition-Kernel-Framework
+          ref: 9b8709fda15130109ca8cab4163b7e354f0b31a5
+          path: rse-source
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          export PYTHONPATH="$PWD/rse-source/applications"
+          python rta/crd_checkpoint/modular_grid_replay.py --verify
+          python -O rta/crd_checkpoint/modular_grid_replay.py --verify
