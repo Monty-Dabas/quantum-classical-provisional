@@ -1,4 +1,6 @@
 """Minimum stable retained Pauli-correlation bank for actual ideal Bell H/S source."""
+import argparse
+import sys
 from itertools import combinations, product
 from pathlib import Path
 import json
@@ -101,6 +103,87 @@ def packet():
             "h_return":{"first_compression":0,"second_compression":1,"second_defect":1},
             "records_sha256":hashlib.sha256(json.dumps(records,sort_keys=True,separators=(",",":")).encode()).hexdigest()}
 
+def _engine(root):
+    """Load the operator-selected, source-pinned canonical recognition code."""
+    manifest = json.loads(Path(__file__).with_name("rkf_bell_sources.json").read_text())
+    root = Path(root).resolve(strict=True)
+    require(root.is_dir(), "RKF checkout must be a directory")
+    for file, digest_expected in manifest["files"].items():
+        p = root / file
+        require(p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest() == digest_expected,
+                "pinned RKF source missing or changed: " + file)
+        module = file.removesuffix(".py").replace("/", ".").removesuffix(".__init__")
+        if module in sys.modules:
+            origin = getattr(sys.modules[module], "__file__", None)
+            require(origin is not None and Path(origin).resolve() == p.resolve(),
+                    "another RKF checkout is already loaded")
+    sys.path.insert(0, str(root))
+    try:
+        from applications.recognition_unified import purpose_network, representation, engine, fast
+    finally:
+        sys.path.pop(0)
+    return manifest["revision"], purpose_network, representation, engine, fast
+
+
+def recognize(seed, prepared, future, gates="hs", *, rkf_checkout):
+    """Recognize selected future ideal Bell responses through canonical PDRC.
+
+    Get only the kernel-selected actual initial stabilizer expectations;
+    transport their retained state for the declared future word.
+    """
+    require(seed and len(set(seed)) == len(seed) and all(p in PROBES for p in seed),
+            "nonempty distinct Pauli bank required")
+    require(gates and set(gates) <= {"h","s"}, "unsupported gate list")
+    require(isinstance(prepared,str) and len(prepared)<=64 and set(prepared)<= {"h","s"},
+            "invalid ideal preparation")
+    require(isinstance(future,str) and len(future)<=64 and set(future)<=set(gates),
+            "undeclared future word")
+    revision, pn, rep, _, fast = _engine(rkf_checkout)
+    unit = "correlation"
+    carrier = rep.Schema("ideal-bell-hs", tuple(rep.Axis(p,unit) for p in PROBES))
+    identity = tuple(tuple(int(i==j) for j in range(9)) for i in range(9))
+    views = {p:rep.make_view(carrier,p,(rep.Axis(p,unit),),(identity[j],))
+             for j,p in enumerate(PROBES)}
+    target = rep.make_view(carrier,"target",tuple(rep.Axis(p,unit) for p in seed),
+                           tuple(identity[PROBES.index(p)] for p in seed))
+    world = {g:rep.View(carrier,carrier,tuple(zip(*(conventional(e,g) for e in identity))))
+             for g in sorted(set(gates))}
+    purpose = pn.compile_purpose(target,world)
+    network = pn.Network(views,tuple(pn.Recipe(p,(),(p,),1,"read") for p in PROBES))
+    circuit = prepare(prepared)
+    record = "ideal-bell/" + prepared
+    def acquire(name, gives, key):
+        require(gives==(name,) and key==record,"unexpected acquisition")
+        return {name:rep.Encoded(views[name],key,fast.Vector.from_values((read(circuit,name),)))}
+    status, records, order, unavailable, cost, _ = network.resolve(purpose,{},record,acquire)
+    require(status=="PASS" and not unavailable, "ideal source incomplete")
+    z = network.recognize_purpose(purpose,records,record)
+    for g in future:
+        z = purpose.world[g].apply(z)
+    result = purpose.read.apply(z).fractions()
+    require(all(v in (-1,0,1) for v in result),"unexpected ideal expectation")
+    return {"engine":"PDRC","engine_revision":revision,"prepared":prepared,"future":future,
+            "observations":{p:int(records[p].value.fractions()[0]) for p in order},
+            "expectations":{p:int(v) for p,v in zip(seed,result,strict=True)},
+            "retained_rank":purpose.rank,"exact_expectation_requests":cost,
+            "evidence_class":"LOCAL_IDEAL_CALCULATION","hardware_job_id":None}
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--rkf-checkout")
+    cli.add_argument("--seed",nargs="+",default=["ZZ"])
+    cli.add_argument("--prepared",default="")
+    cli.add_argument("--future",default="")
+    cli.add_argument("--gates",default="hs")
+    args = cli.parse_args()
+    if args.rkf_checkout is None and (args.seed!=["ZZ"] or args.prepared or args.future or args.gates!="hs"):
+        cli.error("a requested Bell response requires --rkf-checkout")
+    output = (recognize(args.seed,args.prepared,args.future,args.gates,rkf_checkout=args.rkf_checkout)
+              if args.rkf_checkout is not None else packet())
+    print(json.dumps(output,sort_keys=True,indent=2))
+
 
 if __name__=="__main__":
-    print(json.dumps(packet(),sort_keys=True,indent=2))
+    main()
+

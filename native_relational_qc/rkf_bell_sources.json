@@ -1,0 +1,15 @@
+{
+  "files": {
+    "applications/__init__.py": "0867cd1d3eb2970e9d6696798a76b3e0dd39af9afdcbfe29b1032e46e887ad6d",
+    "applications/recognition_spectral/__init__.py": "739455a82c16b16984a8e99e735db0f97e4eb0cc2547fd7eaea9c03e827730d0",
+    "applications/recognition_spectral/edge.py": "9f16cd210bedca8c4a8cfe28fef6b465f822acf916bf11e644fb607a82278517",
+    "applications/recognition_spectral/engine.py": "8a8562dc04ddacb606f6f701f1e79453320eab7c6458da9bfe2283efe09a61f4",
+    "applications/recognition_unified/__init__.py": "ba0288816028f66268bab16ba8be9123df523e50537995eddb0ae2e5de2341e2",
+    "applications/recognition_unified/engine.py": "7e5d5c7fecafbcb8b0231f347a93dddb6216b78ec6f882cc5c54aece99b82319",
+    "applications/recognition_unified/fast.py": "5e9048c8d6d073b43dec2f0ea9951cb1888724a07a043301ed541c94bceaa227",
+    "applications/recognition_unified/purpose_network.py": "f340f9f1011a407b6e49245af1db50fc1e07a4b4fd8f04964a00be73725600d9",
+    "applications/recognition_unified/representation.py": "e3e8035828636f5b0c56697f43c73ee533da19457e99e5c62ec89e330008d34c",
+    "applications/recognition_unified/typed.py": "a41e7d030e4d4a12844374c36d2c4a56a1c2f300b53a11900130a3ef93e7fb3f"
+  },
+  "revision": "836b3e3b48605492ac3c52ea80b1e18ba8af4a9b"
+}
