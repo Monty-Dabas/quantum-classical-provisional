@@ -1,0 +1,176 @@
+{
+  "baseline_revision": "358636aacf890845ed991e21bc1bd4917180b0c3",
+  "cases": [
+    {
+      "exact_report_sha256": "c41c68202bea6f731f7dc029d424f6b90e80f0eda3a5c290b7aebef919ac2473",
+      "expectation_requests": 3,
+      "records": 1,
+      "seed": [
+        "ZZ"
+      ],
+      "timings": {
+        "existing_single_interface": {
+          "median_ns": 5208558,
+          "samples_ns": [
+            4921615,
+            5208558,
+            7601934,
+            5900983,
+            4702733
+          ]
+        },
+        "precompiled_forward_batch": {
+          "median_ns": 5435711,
+          "samples_ns": [
+            7191244,
+            6452239,
+            3929960,
+            5435711,
+            3948597
+          ]
+        },
+        "sdk_fixed_word_batch": {
+          "median_ns": 6534131,
+          "samples_ns": [
+            6534131,
+            7972006,
+            6367172,
+            7522129,
+            5040830
+          ]
+        }
+      },
+      "word_length": 1
+    },
+    {
+      "exact_report_sha256": "e38e0c83028fa16cd1d81e646fb20d7c3b105182491c4930cc4370262e49dba5",
+      "expectation_requests": 72,
+      "records": 24,
+      "seed": [
+        "ZZ"
+      ],
+      "timings": {
+        "existing_single_interface": {
+          "median_ns": 159598281,
+          "samples_ns": [
+            165670166,
+            159287402,
+            174572111,
+            156693977,
+            159598281
+          ]
+        },
+        "precompiled_forward_batch": {
+          "median_ns": 63205939,
+          "samples_ns": [
+            54654370,
+            62668751,
+            67258857,
+            63205939,
+            64747282
+          ]
+        },
+        "sdk_fixed_word_batch": {
+          "median_ns": 63567924,
+          "samples_ns": [
+            67162029,
+            63970792,
+            60659117,
+            62680994,
+            63567924
+          ]
+        }
+      },
+      "word_length": 3
+    },
+    {
+      "exact_report_sha256": "e0368ea26a957e9536fd04cf4f9a8d6e05b2e502e6b7c73ca8cc349dfc87ad09",
+      "expectation_requests": 144,
+      "records": 24,
+      "seed": [
+        "XX",
+        "ZZ"
+      ],
+      "timings": {
+        "existing_single_interface": {
+          "median_ns": 324894936,
+          "samples_ns": [
+            323977335,
+            325699844,
+            324894936,
+            334818776,
+            322749069
+          ]
+        },
+        "precompiled_forward_batch": {
+          "median_ns": 77827484,
+          "samples_ns": [
+            77827484,
+            69537619,
+            78392604,
+            79456304,
+            75394649
+          ]
+        },
+        "sdk_fixed_word_batch": {
+          "median_ns": 72788714,
+          "samples_ns": [
+            67470926,
+            75151122,
+            70925438,
+            72788714,
+            73060381
+          ]
+        }
+      },
+      "word_length": 32
+    },
+    {
+      "exact_report_sha256": "859cf412301f90191a25afedbb9577e730c1ab651e47a0c24a98871ccb68d846",
+      "expectation_requests": 288,
+      "records": 48,
+      "seed": [
+        "XX",
+        "ZZ"
+      ],
+      "timings": {
+        "existing_single_interface": {
+          "median_ns": 676893558,
+          "samples_ns": [
+            639932849,
+            692720132,
+            676893558,
+            648605723,
+            683441715
+          ]
+        },
+        "precompiled_forward_batch": {
+          "median_ns": 155786454,
+          "samples_ns": [
+            155361353,
+            161357178,
+            144178806,
+            155786454,
+            160518824
+          ]
+        },
+        "sdk_fixed_word_batch": {
+          "median_ns": 139169670,
+          "samples_ns": [
+            155357098,
+            139169670,
+            138549171,
+            140247381,
+            136669026
+          ]
+        }
+      },
+      "word_length": 64
+    }
+  ],
+  "python": "3.12.16",
+  "quick": false,
+  "repeats": 5,
+  "scope": "full local ideal circuit preparation, same actual observation requests, pinned source validation and compilation included; independent native future comparison outside timed arms; no QPU or general-circuit speed claim",
+  "sdk_revision": "dfcad07a65ca6045b7a597bc0ed83cd7b76f12c7"
+}

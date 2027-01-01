@@ -1,0 +1,44 @@
+name: SDK fixed-word Bell batch
+on:
+  pull_request:
+    paths:
+      - 'native_relational_qc/sdk_bell_readout.py'
+      - 'native_relational_qc/test_sdk_bell_readout.py'
+      - 'native_relational_qc/sdk_bell_benchmark.py'
+      - 'native_relational_qc/adaptive_bell_memory.py'
+      - 'native_relational_qc/bell_memory.py'
+      - '.github/workflows/sdk-bell-readout.yml'
+  push:
+    branches: [master]
+    paths:
+      - 'native_relational_qc/sdk_bell_readout.py'
+      - 'native_relational_qc/test_sdk_bell_readout.py'
+      - 'native_relational_qc/sdk_bell_benchmark.py'
+      - 'native_relational_qc/adaptive_bell_memory.py'
+      - 'native_relational_qc/bell_memory.py'
+      - '.github/workflows/sdk-bell-readout.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - uses: actions/checkout@v4
+        with:
+          repository: Monty-Dabas/Recognition-Kernel-Framework
+          ref: dfcad07a65ca6045b7a597bc0ed83cd7b76f12c7
+          path: pinned-sdk
+          persist-credentials: false
+      - env:
+          NRQC_SDK_ROOT: ${{ github.workspace }}/pinned-sdk
+        run: |
+          python -B -m unittest native_relational_qc.test_sdk_bell_readout
+          python -OB -m unittest native_relational_qc.test_sdk_bell_readout
+          python -B -m native_relational_qc.sdk_bell_benchmark --rkf-checkout "$NRQC_SDK_ROOT" --quick --repeats 3 --out "${RUNNER_TEMP}/bell-sdk-smoke.json"
