@@ -27,3 +27,33 @@ Under H, the normalized real correlation operator is symmetric orthogonal. The o
     python -B -m native_relational_qc.adaptive_bell_memory
 
 [Certificate](adaptive_bell_memory_certificate.json): 511/511 exact matched conventional closure cases; 3,240 actual ideal stabilizer expectation checks; normal and optimized certificates byte equal. The frozen [Bell benchmark certificate](bell_memory_certificate.json) also replays unchanged. No hardware acquisition, shot-budget advantage, quantum speedup, or runtime gain demonstrated; the prior conventional tomography tie remains in force.
+
+## 1 January — Use the shared recognition engine
+
+Use a trusted canonical RKF checkout at
+[836b3e3](https://github.com/Monty-Dabas/Recognition-Kernel-Framework/tree/836b3e3b48605492ac3c52ea80b1e18ba8af4a9b)
+and select a requested readout and future word on the existing ideal Bell H/S source:
+
+```sh
+python3.12 -B -m native_relational_qc.adaptive_bell_memory \
+  --rkf-checkout /path/to/rkf --seed ZZ --prepared "" --future hh
+```
+
+The existing Bell transport defines the typed world actions, each Pauli port
+is a unit-cost read recipe, and the shared engine compiles the purpose and
+selects the minimum retained observation bank. Its actual acquisition callback
+runs the original stabilizer expectation function on the requested initial
+preparation. It uses the acquired values only, then applies the engine's
+restricted operators and reads the future target. For ZZ under H/S this selects
+XZ, YZ and ZZ; the two H gates return ZZ=1 on the initial Phi+ pair. To request
+both XX and ZZ use `--seed XX ZZ`; six initial correlations are sufficient.
+Restrict the declared action family with `--gates h` or `--gates s`.
+An undeclared future gate refuses rather than guessing.
+
+The original no-argument replay, native simulator, actual observation formulas
+and frozen certificates remain unchanged. The trusted checkout's imported
+source files are checked against the exact pin. Interface tests cover all
+24 ideal orbit states, two seed banks, two future words (96 requests),
+restricted gate families and refusals, matched against independent native
+future preparation/readout. This is a practical shared-engine path, not a new
+quantum proof, trial, QPU result, physical shot count or demonstrated speedup.
