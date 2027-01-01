@@ -8,6 +8,7 @@ from .adaptive_bell_memory import closure, recognize
 from .bell_memory import signatures, prepare, read
 
 
+@unittest.skipUnless(os.environ.get("NRQC_RKF_ROOT"), "explicit pinned RKF checkout required")
 class BellRecognitionInterfaceTests(unittest.TestCase):
     def setUp(self):
         self.root = Path(os.environ["NRQC_RKF_ROOT"])
