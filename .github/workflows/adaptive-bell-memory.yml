@@ -5,6 +5,8 @@ on:
       - 'native_relational_qc/adaptive_bell_memory.py'
       - 'native_relational_qc/test_adaptive_bell_memory.py'
       - 'native_relational_qc/adaptive_bell_memory_certificate.json'
+      - 'native_relational_qc/test_bell_engine_interface.py'
+      - 'native_relational_qc/rkf_bell_sources.json'
       - 'native_relational_qc/bell_memory.py'
       - 'native_relational_qc/stabilizer.py'
       - 'native_relational_qc/pauli_engine.py'
@@ -33,3 +35,14 @@ jobs:
           python -OB -m native_relational_qc.adaptive_bell_memory >/tmp/bell-optimized.json
           cmp /tmp/bell-normal.json /tmp/bell-optimized.json
           cmp /tmp/bell-normal.json native_relational_qc/adaptive_bell_memory_certificate.json
+      - uses: actions/checkout@v4
+        with:
+          repository: Monty-Dabas/Recognition-Kernel-Framework
+          ref: 836b3e3b48605492ac3c52ea80b1e18ba8af4a9b
+          path: pinned-rkf
+          persist-credentials: false
+      - env:
+          NRQC_RKF_ROOT: ${{ github.workspace }}/pinned-rkf
+        run: |
+          python -B -m unittest native_relational_qc.test_bell_engine_interface
+          python -OB -m unittest native_relational_qc.test_bell_engine_interface
