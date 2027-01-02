@@ -564,3 +564,18 @@ Recognition framework to the IBM ancilla-extraction shots (exact ℚ):
 Pinned certificate SHA-256: see `EXPECTED_THEOREM_BINDING_HW.sha256`.
 Boundary: finite-theorem consequences on one hardware round; not RH/K₀/threshold/FT.
 
+
+
+## Sovereign Curvature Safety (SCS-10) — shared SDK review candidate
+
+The [pinned shared reference SDK](https://github.com/Monty-Dabas/Recognition-Kernel-Framework/tree/a02ce2868fe0b319c833569649f3e106fe3b68c7) includes a mathematical code-to-model refinement proof for a fictional-unit local journal: exact scoped local authorization, reserve/conservation and at-most-once settlement are invariant against arbitrary quantum-generated public byte inputs, assuming complete mediation and an independently protected non-rollbackable root. No public cryptographic hardness assumption is used. This is not a claim that all cryptography is unbreakable, or that this repository's existing protocols, physical devices, wallets or deployed systems have been migrated or certified. No production state changes are made.
+
+[Proof and assumptions](https://github.com/Monty-Dabas/Recognition-Kernel-Framework/blob/a02ce2868fe0b319c833569649f3e106fe3b68c7/sdk/SOVEREIGN_SAFETY.md) · [Local author replay evidence and adverse controls](https://github.com/Monty-Dabas/Recognition-Kernel-Framework/blob/a02ce2868fe0b319c833569649f3e106fe3b68c7/sdk/SOVEREIGN_SAFETY_VERIFICATION.json) · [Central SDK PR #82](https://github.com/Monty-Dabas/Recognition-Kernel-Framework/pull/82).
+
+Review with Python 3.12. Check out the central SDK at `a02ce2868fe0b319c833569649f3e106fe3b68c7` in a separate directory, then from this repository's root run:
+
+```sh
+PYTHONPATH=/absolute/path/to/central-sdk python3.12 -B scs_quantum_sdk_check.py
+```
+
+The exact calculator exercises 20 basis, 20 entangled, 20 phase and 180 coherent preparation cases, deliberate bypass controls, and 20 fresh scoped SDK journal bridge cases. The local source used for the original replay was calculator commit `15f0f446579a004dd19bbd8041cae0805cc56209`. Ideal exact model only; no physical QPU or production port certified. Run without -O. Third-party evaluation remains independent. Existing cryptography, deployed balances, notices and permission boundaries remain unchanged.
